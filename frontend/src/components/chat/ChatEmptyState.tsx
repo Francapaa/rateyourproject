@@ -8,10 +8,10 @@ export function ChatEmptyState() {
           </svg>
         </div>
         <h2 className="font-display font-600 text-xl text-white mb-2">
-          ¿En qué puedo ayudarte?
+          Evaluate your project
         </h2>
         <p className="text-muted text-sm max-w-sm">
-          Escribí tu consulta sobre tu proyecto y te ayudo a evaluarlo.
+          Paste a public GitHub repository link or upload a ZIP to get your score and recommendations.
         </p>
       </div>
     </div>

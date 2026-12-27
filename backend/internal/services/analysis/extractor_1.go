@@ -88,6 +88,11 @@ var codeExtensions = map[string]bool{
 	".c":     true,
 	".cpp":   true,
 	".h":     true,
+	".ino":   true,
+	".v":     true,
+	".sv":    true,
+	".vhd":   true,
+	".vhdl":  true,
 	".cs":    true,
 	".rs":    true,
 	".swift": true,
@@ -95,15 +100,20 @@ var codeExtensions = map[string]bool{
 }
 
 var includeExtensions = map[string]bool{
-	".md":   true,
-	".json": true,
-	".yaml": true,
-	".yml":  true,
-	".toml": true,
-	".xml":  true,
-	".sql":  true,
-	".sh":   true,
-	".bash": true,
+	".md":        true,
+	".kicad_sch": true,
+	".dts":       true,
+	".dtsi":      true,
+	".tf":        true,
+	".proto":     true,
+	".json":      true,
+	".yaml":      true,
+	".yml":       true,
+	".toml":      true,
+	".xml":       true,
+	".sql":       true,
+	".sh":        true,
+	".bash":      true,
 }
 
 var extensionToLanguage = map[string]string{
@@ -217,8 +227,6 @@ func (s *ExtractorService) ExtractAndAnalyze(zipPath, filename, userID string, o
 	metrics := buildMetrics(files)
 	keyFiles := selectKeyFiles(files)
 
-	fmt.Println("FILE TREE: ", fileTree)
-
 	result := &AnalysisResultResponse{
 		ID:             uuid.New().String(),
 		Filename:       filename,
@@ -226,7 +234,7 @@ func (s *ExtractorService) ExtractAndAnalyze(zipPath, filename, userID string, o
 		Dimensions:     map[string]float64{},
 		Analysis:       "Análisis en progreso...",
 		Improvements:   []string{},
-		CreatedAt:      time.Now().Format(time.RFC3339),
+		CreatedAt:      time.Now().UTC().Format(time.RFC3339),
 		ExtractedFiles: files,
 		Tree:           tree,
 		Summary:        summary,
@@ -418,39 +426,54 @@ func unzip(src, dest string) error {
 	}
 	defer r.Close()
 
+	const maxExpandedBytes = 256 << 20
+	const maxEntries = 20_000
+	if len(r.File) > maxEntries {
+		return fmt.Errorf("archive contains too many entries")
+	}
+	var remaining int64 = maxExpandedBytes
 	for _, file := range r.File {
-		path := filepath.Join(dest, file.Name)
-
-		if file.FileInfo().IsDir() {
-			os.MkdirAll(path, 0755)
+		if !filepath.IsLocal(file.Name) || strings.Contains(file.Name, "\\") {
+			return fmt.Errorf("invalid archive path")
+		}
+		if !file.Mode().IsRegular() {
 			continue
 		}
-
-		if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
-			return err
+		if file.UncompressedSize64 > uint64(remaining) {
+			return fmt.Errorf("archive exceeds the expanded size limit")
 		}
-
-		outFile, err := os.OpenFile(path, os.O_WRONLY|os.O_CREATE|os.O_TRUNC, 0644)
+		written, err := extractArchiveFile(file, filepath.Join(dest, file.Name), remaining)
 		if err != nil {
 			return err
 		}
-
-		rc, err := file.Open()
-		if err != nil {
-			outFile.Close()
-			return err
-		}
-
-		_, err = io.Copy(outFile, rc)
-		rc.Close()
-		outFile.Close()
-
-		if err != nil {
-			return err
-		}
+		remaining -= written
 	}
-
 	return nil
+}
+
+func extractArchiveFile(file *zip.File, path string, limit int64) (int64, error) {
+	if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
+		return 0, err
+	}
+	rc, err := file.Open()
+	if err != nil {
+		return 0, err
+	}
+	defer rc.Close()
+
+	out, err := os.OpenFile(path, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0600)
+	if err != nil {
+		return 0, err
+	}
+	written, copyErr := io.Copy(out, io.LimitReader(rc, limit+1))
+	closeErr := out.Close()
+	if copyErr != nil {
+		return written, copyErr
+	}
+	if written > limit {
+		return written, fmt.Errorf("archive exceeds the expanded size limit")
+	}
+	return written, closeErr
 }
 
 func buildFileTree(files []FileInfo) string {

@@ -37,9 +37,9 @@ export function Hero() {
             style={{ animationDelay: '0.3s' }}
           >
             RateYourProject evaluates how hireable your software project is — how
-            ready your code is for a developer role. Upload your project as a .ZIP,
-            choose your role and seniority, and get a free score across 6 dimensions:
-            architecture, code quality, testing, documentation, deploy and best practices.
+            ready your code is for a developer role. Paste a public GitHub link or upload a ZIP,
+            choose your role and seniority, and get a free score across six dimensions:
+            architecture, code quality, testing, documentation, maintainability, and product idea.
           </p>
 
           <div

@@ -1,6 +1,6 @@
 # RateYourProject — Full context
 
-RateYourProject is an AI-powered tool that evaluates the hireability of your software project. It is free to use. You upload your project as a .ZIP file (up to 100MB), choose your role and experience level, and receive a hexagonal score chart across 6 key dimensions with concrete recommendations to improve.
+RateYourProject is an AI-powered tool that evaluates the hireability of your software project. It is free to use. You paste a public GitHub repository link or upload a ZIP (up to 100 MB), choose your role and experience level, and receive a hexagonal score chart across 6 key dimensions with concrete recommendations to improve.
 
 ## What is hireability?
 
@@ -8,9 +8,9 @@ Hireability is how ready your skills, experience and — most importantly — yo
 
 ## How the evaluation works
 
-1. You choose your role: Frontend, Backend, Fullstack or Infrastructure.
+1. You choose your role: Frontend, Backend, Fullstack, Infrastructure, AI Engineer, Hardware Engineer, and Product Engineer.
 2. You choose your seniority: Junior (0-2 years), Mid-Level (2-5 years), Senior (5-8 years) or Staff (8+ years).
-3. You upload your project as a .ZIP file, including the README and architecture decisions.
+3. You paste a public GitHub repository link to evaluate its default branch, or upload a ZIP. Include a README and architecture decisions.
 4. The AI analyzes your project across 6 dimensions and returns a hexagonal score chart plus actionable recommendations.
 
 ## The 6 evaluation dimensions
@@ -21,8 +21,8 @@ Hireability is how ready your skills, experience and — most importantly — yo
 | Code Quality | Readability, naming, complexity, consistency | Small functions, descriptive names, consistent style |
 | Testing | Coverage, test types, case quality | Test behavior that matters, not implementation detail |
 | Documentation | README, API docs, decisions, guides | Explain what, how, and why in plain language |
-| Deploy | CI/CD, configuration, monitoring, strategy | Automate the pipeline and document the release flow |
-| Best Practices | Security, performance, accessibility, errors | Apply the basics deliberately and consistently |
+| Maintainability | Ease of understanding and changing the project | Simplify complex areas and document release processes |
+| Product Idea | User problem, solution and differentiation | Explain your audience, alternatives, and core workflow |
 
 ## Roles
 
@@ -31,23 +31,27 @@ Hireability is how ready your skills, experience and — most importantly — yo
 - **Fullstack**: ability to build complete solutions, from UI to server infrastructure. Skills: React, Node.js, APIs, Databases, Deploy, Architecture.
 - **Infrastructure**: infrastructure, CI/CD, containers, monitoring, and deployment practices. Skills: Docker, K8s, CI/CD, Cloud, IaC, Monitoring.
 
+- **AI Engineer**: model integration, evaluation datasets, reproducibility, and inference reliability.
+- **Hardware Engineer**: schematics, interfaces, firmware, and hardware validation.
+- **Product Engineer**: user workflows, usability, product judgment, and instrumentation.
+
 ## FAQ
 
 ### What is RateYourProject?
 
-RateYourProject is an AI-powered tool that evaluates the hireability of your software project. Upload your code, choose your role and seniority, and receive a detailed evaluation across 6 key dimensions: Architecture, Code Quality, Testing, Documentation, Deploy and Best Practices.
+RateYourProject is an AI-powered tool that evaluates the hireability of your software project. Upload your code, choose your role and seniority, and receive a detailed evaluation across 6 key dimensions: Architecture, Code Quality, Testing, Documentation, Maintainability, and Product Idea.
 
 ### How does the hireability evaluation work?
 
-You choose your role (Frontend, Backend, Fullstack or Infrastructure), upload your project as a .ZIP file, and our AI analyzes it across 6 dimensions. You receive a hexagonal score chart with concrete recommendations to improve your project.
+You choose your role (Frontend, Backend, Fullstack, Infrastructure, AI Engineer, Hardware Engineer, and Product Engineer), paste a public GitHub repository link or upload a ZIP, and our AI analyzes it across 6 dimensions. You receive a hexagonal score chart, concrete recommendations, and a downloadable PNG scorecard.
 
 ### What are the 6 evaluation dimensions?
 
-The evaluation analyzes Architecture (project structure and design patterns), Code Quality (readability and consistency), Testing (coverage and test cases), Documentation (README and technical decisions), Deploy (CI/CD and production setup) and Best Practices (security, performance and accessibility).
+The evaluation analyzes Architecture (project structure and design patterns), Code Quality (readability and consistency), Testing (coverage and test cases), Documentation (README and technical decisions), Maintainability (ease of change), and Product Idea (problem and differentiation).
 
 ### Which roles can I get evaluated in?
 
-RateYourProject evaluates 4 roles: Frontend, Backend, Fullstack and Infrastructure. Each role has its own criteria, adapted to what companies actually look for in that discipline.
+RateYourProject evaluates 7 roles: Frontend, Backend, Fullstack, Infrastructure, AI Engineer, Hardware Engineer, and Product Engineer. Each role has its own criteria, adapted to what companies actually look for in that discipline.
 
 ### What seniority levels are supported?
 
@@ -57,9 +61,9 @@ RateYourProject evaluates 4 roles: Frontend, Backend, Fullstack and Infrastructu
 
 Yes. RateYourProject is free. Sign in with Google, upload your project and get your complete hireability evaluation at no cost.
 
-### What project files can I upload?
+### How do I submit my project?
 
-You can upload your project as a .ZIP file up to 100MB. Include the complete codebase, plus architecture and technical decisions in a README, so everything counts in the evaluation.
+You can paste a public GitHub repository link or upload a ZIP up to 100 MB. Include the complete codebase, plus architecture and technical decisions in a README, so everything counts in the evaluation.
 
 ## Blog
 

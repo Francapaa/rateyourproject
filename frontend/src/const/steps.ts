@@ -9,19 +9,19 @@ export const STEPS: Step[] = [
     number: '01',
     title: 'Choose your profile',
     description:
-      'Select your role — Frontend, Backend or DevOps — and your seniority level. The analysis adapts to your specific context.',
+      'Choose your role and seniority. The evaluation adapts to the skills expected for your profile.',
   },
   {
     number: '02',
-    title: 'Upload your project',
+    title: 'Add your project',
     description:
-      'Upload your project as a .ZIP file (under 100MB), including your complete project with architecture and technical decisions (README) — everything counts.',
+      'Paste a public GitHub repository link or upload a ZIP up to 100 MB. Include a README that explains your technical decisions.',
   
   },
   {
     number: '03',
     title: 'Get your evaluation',
     description:
-      'Receive a hexagonal chart with your score across 6 key dimensions, along with concrete recommendations to improve.',
+      'Get your score across six dimensions, see what to improve, and export a scorecard to share.',
   },
 ]

@@ -2,10 +2,7 @@
 
 import { useMemo, useState } from 'react'
 
-interface Dimension {
-  label: string
-  value: number
-}
+import { getAverageScore, getScoreAxes } from '@/lib/chat/score'
 
 interface DynamicHexagonProps {
   dimensions: Record<string, number>
@@ -13,28 +10,10 @@ interface DynamicHexagonProps {
   maxValue?: number
 }
 
-const DIMENSION_KEY_MAP: Record<string, string> = {
-  architecture: 'Architecture',
-  code_quality: 'Code quality',
-  testing: 'Testing',
-  documentation: 'Documentation',
-  product_idea: 'Product idea',
-  maintainability: 'Maintainability',
-}
-
-const DIMENSION_ORDER = [
-  'Architecture',
-  'Code quality',
-  'Testing',
-  'Documentation',
-  'Product idea',
-  'Maintainability',
-]
-
 const sizeMap = {
   sm: { container: 'w-52 h-52', label: 'text-[9px]', value: 'text-[8px]' },
   md: { container: 'w-72 h-72', label: 'text-xs', value: 'text-[10px]' },
-  lg: { container: 'w-96 h-96', label: 'text-sm', value: 'text-xs' },
+  lg: { container: 'w-64 h-64 sm:w-96 sm:h-96', label: 'text-sm', value: 'text-xs' },
 }
 
 export function DynamicHexagon({
@@ -45,24 +24,8 @@ export function DynamicHexagon({
   const sizes = sizeMap[size]
   const [hovered, setHovered] = useState<number | null>(null)
 
-  const dimensionData: Dimension[] = useMemo(() => {
-    return DIMENSION_ORDER.map((label) => {
-      const backendKey = Object.keys(DIMENSION_KEY_MAP).find(
-        (key) => DIMENSION_KEY_MAP[key] === label
-      )
-      return {
-        label,
-        value: backendKey ? dimensions[backendKey] ?? 0 : 0,
-      }
-    })
-  }, [dimensions])
-
-  const totalScore = useMemo(() => {
-    return (
-      dimensionData.reduce((sum, d) => sum + d.value, 0) /
-      dimensionData.length
-    )
-  }, [dimensionData])
+  const dimensionData = useMemo(() => getScoreAxes(dimensions), [dimensions])
+  const totalScore = getAverageScore(dimensionData)
 
   const center = 100
   const maxRadius = 85

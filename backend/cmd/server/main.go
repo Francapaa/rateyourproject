@@ -52,7 +52,7 @@ func main() {
 	contextBuilderService := extractor.NewContextBuilderService(userRepo)
 	geminiService := extractor.NewGeminiService(cfg)
 	analysisRepo := repository.NewAnalysisRepository(db)
-	analysisHandler := analysis.NewAnalysisHandler(extractorService, contextBuilderService, geminiService, analysisRepo)
+	analysisHandler := analysis.NewAnalysisHandler(extractorService, contextBuilderService, geminiService, analysisRepo, conversationRepo)
 
 	r := gin.Default()
 	r.Use(corsMiddleware(cfg))

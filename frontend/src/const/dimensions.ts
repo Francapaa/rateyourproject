@@ -21,11 +21,11 @@ export const DIMENSIONS: Dimension[] = [
     description: 'README clarity, API documentation, technical decisions, and contribution guides.',
   },
   {
-    name: 'Deploy',
-    description: 'CI/CD, production configuration, environment variables, monitoring, and deployment strategy.',
+    name: 'Maintainability',
+    description: 'How easily the project can be understood, changed, and operated as it grows.',
   },
   {
-    name: 'Best Practices',
-    description: 'Security, performance, accessibility, error handling, and industry standards.',
+    name: 'Product Idea',
+    description: 'The user problem, the proposed solution, and the evidence that the project offers something distinct.',
   },
 ]
