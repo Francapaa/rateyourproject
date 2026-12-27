@@ -1,11 +1,5 @@
 import { ROLES } from '@/const/roles'
 
-const roleStyles = [
-  { gradient: 'from-amber-500/10 to-orange-500/10', border: 'hover:border-amber-500/40', accent: 'text-amber-400' },
-  { gradient: 'from-emerald-500/10 to-teal-500/10', border: 'hover:border-emerald-500/40', accent: 'text-emerald-400' },
-  { gradient: 'from-blue-500/10 to-indigo-500/10', border: 'hover:border-blue-500/40', accent: 'text-blue-400' },
-]
-
 export function Roles() {
   return (
     <section id="roles" className="relative py-24 md:py-32 bg-surface-950">
@@ -24,8 +18,7 @@ export function Roles() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {ROLES.map((role, i) => {
-            const style = roleStyles[i]
+          {ROLES.map((role) => {
             return (
               <div
                 key={role.title}

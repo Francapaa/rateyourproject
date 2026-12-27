@@ -1,13 +1,14 @@
 package analysis
 
 import (
-	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
+	"net/http"
 	"os"
 	"path/filepath"
-	"reflect"
+	"strings"
 	"time"
 
 	"github.com/franc/rateyourproject/internal/models"
@@ -18,31 +19,14 @@ import (
 	"github.com/google/uuid"
 )
 
-/*
-result := &AnalysisResultResponse{
-		ID:             uuid.New().String(),
-		Filename:       filename,
-		Title:          "Project evaluation pending",
-		Dimensions:     map[string]float64{},
-		Analysis:       "Análisis en progreso...",
-		Improvements:   []string{},
-		CreatedAt:      time.Now().Format(time.RFC3339),
-		ExtractedFiles: files,
-		Tree:           tree,
-		Summary:        summary,
-		FileTree:       fileTree,
-		KeyFiles:       keyFiles,
-		Metrics:        metrics,
-	}
-*/
-
-const maxFileSize = 100 * 1024 * 1024 // 100MB
+const multipartOverhead = 1 << 20
 
 type AnalysisHandler struct {
-	extractor      *analysisservices.ExtractorService
-	contextBuilder *analysisservices.ContextBuilderService
-	gemini         *analysisservices.GeminiService
-	analysisRepo   repository.AnalysisRepository
+	extractor        *analysisservices.ExtractorService
+	contextBuilder   *analysisservices.ContextBuilderService
+	gemini           *analysisservices.GeminiService
+	analysisRepo     repository.AnalysisRepository
+	conversationRepo repository.ConversationRepository
 }
 
 func NewAnalysisHandler(
@@ -50,12 +34,14 @@ func NewAnalysisHandler(
 	contextBuilder *analysisservices.ContextBuilderService,
 	gemini *analysisservices.GeminiService,
 	analysisRepo repository.AnalysisRepository,
+	conversationRepo repository.ConversationRepository,
 ) *AnalysisHandler {
 	return &AnalysisHandler{
-		extractor:      extractor,
-		contextBuilder: contextBuilder,
-		gemini:         gemini,
-		analysisRepo:   analysisRepo,
+		extractor:        extractor,
+		contextBuilder:   contextBuilder,
+		gemini:           gemini,
+		analysisRepo:     analysisRepo,
+		conversationRepo: conversationRepo,
 	}
 }
 
@@ -66,126 +52,133 @@ func (h *AnalysisHandler) HandleCreateAnalysis(c *gin.Context) {
 	c.Writer.Header().Set("X-Accel-Buffering", "no")
 	c.Writer.Header().Set("Transfer-Encoding", "chunked")
 
-	file, header, err := c.Request.FormFile("project")
+	c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, analysisservices.MaxArchiveBytes+multipartOverhead)
+	if err := c.Request.ParseMultipartForm(multipartOverhead); err != nil {
+		sendAnalysisError(c, "Could not read the submission. ZIP files must be 100 MB or smaller.")
+		return
+	}
+	defer c.Request.MultipartForm.RemoveAll()
+
+	conversationID, err := uuid.Parse(c.PostForm("conversation_id"))
 	if err != nil {
-		sendSSEEvent(c, "error", map[string]string{"message": "No se encontró ningún archivo"})
+		sendAnalysisError(c, "Invalid conversation")
 		return
 	}
-	defer file.Close()
-
-	if header.Size > maxFileSize {
-		sendSSEEvent(c, "error", map[string]string{"message": "El archivo no puede superar los 100MB"})
-		return
-	}
-
-	if !isValidFileType(header.Filename) {
-		sendSSEEvent(c, "error", map[string]string{"message": "Solo se permiten archivos .zip"})
-		return
-	}
-
-	conversationIDStr := c.PostForm("conversation_id")
-	conversationID := uuid.Nil
-	if conversationIDStr != "" {
-		conversationID, _ = uuid.Parse(conversationIDStr)
-	}
-
-	tempDir, err := os.MkdirTemp("", "analysis-*")
-	if err != nil {
-		sendSSEEvent(c, "error", map[string]string{"message": "Error al crear directorio temporal"})
-		return
-	}
-	defer os.RemoveAll(tempDir)
-
-	zipPath := filepath.Join(tempDir, header.Filename)
-	out, err := os.Create(zipPath)
-	if err != nil {
-		sendSSEEvent(c, "error", map[string]string{"message": "Error al guardar archivo"})
-		return
-	}
-	defer out.Close()
-
-	if _, err := io.Copy(out, file); err != nil {
-		sendSSEEvent(c, "error", map[string]string{"message": "Error al guardar archivo"})
-		return
-	}
-
 	userID := c.GetString("user_id")
-	if userID == "" {
-		userID = uuid.New().String()
+	if status := h.checkConversationOwner(conversationID, userID); status != http.StatusOK {
+		sendAnalysisError(c, "Could not access this conversation")
+		return
 	}
 
-	progressChan := make(chan analysisservices.ProgressEvent, 100)
+	archive, err := os.CreateTemp("", "analysis-*.zip")
+	if err != nil {
+		sendAnalysisError(c, "Could not prepare the project archive")
+		return
+	}
+	defer os.Remove(archive.Name())
+	filename, err := saveProjectArchive(c, archive)
+	closeErr := archive.Close()
+	if err != nil {
+		sendAnalysisError(c, err.Error())
+		return
+	}
+	if closeErr != nil {
+		sendAnalysisError(c, "Could not save the project archive")
+		return
+	}
 
-	go func() {
-
-		progressChan <- analysisservices.NewProgressEvent(0, "Iniciando análisis...")
-		fmt.Println("Iniciando analisis")
-		defer close(progressChan)
-		ticker := time.NewTicker(5 * time.Second)
-		defer ticker.Stop()
-		result := h.extractor.ExtractAndAnalyze(zipPath, header.Filename, userID, func(event analysisservices.ProgressEvent) {
-			if event.Type == "done" {
-				return
-			}
-			progressChan <- event
-
-		})
-
-		progressChan <- analysisservices.NewProgressEvent(50, "Construyendo contexto, pronto verá los resultados...")
-		analysisContext, err := h.contextBuilder.BuildAnalysisContext(userID, result)
-		if err != nil {
-			fmt.Println("Error construyendo contexto: ", err)
-			progressChan <- analysisservices.NewErrorEvent(fmt.Sprintf("error construyendo contexto: %v", err))
-
-			return
-		}
-
-		result.Context = analysisContext
-		progressChan <- analysisservices.NewProgressEvent(75, "Evaluando proyecto...")
-		evaluation, err := h.gemini.Evaluate(context.Background(), analysisContext)
-		if err != nil {
-			fmt.Println("Error evaluando el proyecto: ", err)
-			progressChan <- analysisservices.NewErrorEvent(fmt.Sprintf("error evaluando con Gemini: %v", err))
-
-			return
-		}
-
-		result.Title = evaluation.Title
-		result.Dimensions = evaluation.Dimensions
-		result.Improvements = evaluation.Improvements
-
-		analysis := &models.Analysis{
-			ID:             uuid.New(),
-			ConversationID: conversationID,
-			Title:          evaluation.Title,
-			Dimensions:     floatMapToInt(evaluation.Dimensions),
-			Improvements:   evaluation.Improvements,
-		}
-		if err := h.analysisRepo.Create(analysis); err != nil {
-			fmt.Printf("Error guardando análisis: %v\n", err)
-		}
-
-		progressChan <- analysisservices.NewDoneEvent(result)
-
-		fmt.Println("Resultado de la evaluacion: ", result)
-		fmt.Println("TIPO DE DATO RESULTADO: ", reflect.TypeOf(result))
-	}()
-
-	for event := range progressChan {
+	var extractionFailed bool
+	result := h.extractor.ExtractAndAnalyze(archive.Name(), filename, userID, func(event analysisservices.ProgressEvent) {
 		switch event.Type {
 		case "progress":
-			sendSSEEvent(c, "progress", map[string]interface{}{
-				"progress": event.Progress,
-				"message":  event.Message,
-			})
-		case "done":
-			sendSSEEvent(c, "done", event.Result)
+			sendProgress(c, event.Progress, event.Message)
 		case "error":
-			sendSSEEvent(c, "error", map[string]string{"message": event.Error})
+			extractionFailed = true
 		}
-		c.Writer.Flush()
+	})
+	if extractionFailed || result.Summary == nil || result.Summary.TotalFiles == 0 {
+		sendAnalysisError(c, "The archive could not be read or contains no supported project files.")
+		return
+	}
+	if c.Request.Context().Err() != nil {
+		return
 	}
 
+	sendProgress(c, 91, "Preparing project context…")
+	analysisContext, err := h.contextBuilder.BuildAnalysisContext(userID, result)
+	if err != nil {
+		sendAnalysisError(c, "Could not prepare the evaluation")
+		return
+	}
+
+	sendProgress(c, 95, "Evaluating your project…")
+	evaluation, err := h.gemini.Evaluate(c.Request.Context(), analysisContext)
+	if err != nil {
+		sendAnalysisError(c, "Could not evaluate the project. Try again.")
+		return
+	}
+
+	saved := &models.Analysis{
+		ID:             uuid.New(),
+		ConversationID: conversationID,
+		Title:          evaluation.Title,
+		ProjectName:    filename,
+		Dimensions:     floatMapToInt(evaluation.Dimensions),
+		Improvements:   evaluation.Improvements,
+	}
+	if err := h.analysisRepo.Create(saved); err != nil {
+		sendAnalysisError(c, "Could not save the evaluation. Try again.")
+		return
+	}
+	sendSSEEvent(c, "done", analysisResponse(*saved))
+}
+
+func saveProjectArchive(c *gin.Context, destination io.Writer) (string, error) {
+	githubURL := strings.TrimSpace(c.PostForm("github_url"))
+	hasUpload := len(c.Request.MultipartForm.File["project"]) > 0
+	if (githubURL != "") == hasUpload {
+		return "", errors.New("Choose one source; a ZIP file or a public GitHub repository")
+	}
+	if githubURL != "" {
+		archiveURL, projectName, err := analysisservices.GitHubArchive(githubURL)
+		if err != nil {
+			return "", err
+		}
+		sendProgress(c, 0, "Downloading the default branch from GitHub…")
+		return projectName, analysisservices.DownloadGitHubArchive(c.Request.Context(), archiveURL, destination)
+	}
+
+	file, header, err := c.Request.FormFile("project")
+	if err != nil {
+		return "", errors.New("Could not open the ZIP file")
+	}
+	defer file.Close()
+	if header.Size > analysisservices.MaxArchiveBytes || !strings.EqualFold(filepath.Ext(header.Filename), ".zip") {
+		return "", errors.New("Choose a ZIP file up to 100 MB")
+	}
+	if _, err := io.Copy(destination, file); err != nil {
+		return "", errors.New("Could not save the ZIP file")
+	}
+	return header.Filename, nil
+}
+
+func (h *AnalysisHandler) checkConversationOwner(id uuid.UUID, userID string) int {
+	conversation, err := h.conversationRepo.FindByID(id.String())
+	if err != nil {
+		return http.StatusInternalServerError
+	}
+	if conversation == nil || conversation.UserID.String() != userID {
+		return http.StatusNotFound
+	}
+	return http.StatusOK
+}
+
+func sendAnalysisError(c *gin.Context, message string) {
+	sendSSEEvent(c, "error", gin.H{"message": message})
+}
+
+func sendProgress(c *gin.Context, progress int, message string) {
+	sendSSEEvent(c, "progress", gin.H{"progress": progress, "message": message})
 }
 
 func sendSSEEvent(c *gin.Context, eventType string, data interface{}) {
@@ -195,11 +188,6 @@ func sendSSEEvent(c *gin.Context, eventType string, data interface{}) {
 	}
 	fmt.Fprintf(c.Writer, "event: %s\ndata: %s\n\n", eventType, jsonData)
 	c.Writer.Flush()
-}
-
-func isValidFileType(filename string) bool {
-	ext := filepath.Ext(filename)
-	return ext == ".zip"
 }
 
 func floatMapToInt(m map[string]float64) map[string]int {
@@ -218,28 +206,36 @@ func (h *AnalysisHandler) HandleGetLatestAnalysis(c *gin.Context) {
 		return
 	}
 
+	switch h.checkConversationOwner(conversationID, c.GetString("user_id")) {
+	case http.StatusNotFound:
+		utils.Error(c, http.StatusNotFound, "conversation not found")
+		return
+	case http.StatusInternalServerError:
+		utils.InternalError(c, "failed to fetch conversation")
+		return
+	}
+
 	analyses, err := h.analysisRepo.FindByConversationID(conversationID.String())
 	if err != nil {
 		utils.InternalError(c, "failed to fetch analysis")
 		return
 	}
 
-	fmt.Println("ANALISIS ENCONTRADO: ", analyses)
-
 	if len(analyses) == 0 {
 		utils.Success(c, nil)
 		return
 	}
 
-	latest := analyses[0]
-	result := map[string]interface{}{
-		"id":           latest.ID.String(),
-		"filename":     "proyecto.zip",
-		"title":        latest.Title,
-		"dimensions":   latest.Dimensions,
-		"improvements": latest.Improvements,
-		"created_at":   latest.CreatedAt.Format(time.RFC3339),
-	}
+	utils.Success(c, analysisResponse(analyses[0]))
+}
 
-	utils.Success(c, result)
+func analysisResponse(result models.Analysis) gin.H {
+	return gin.H{
+		"id":           result.ID.String(),
+		"filename":     result.ProjectName,
+		"title":        result.Title,
+		"dimensions":   result.Dimensions,
+		"improvements": result.Improvements,
+		"created_at":   result.CreatedAt.Format(time.RFC3339),
+	}
 }

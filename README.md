@@ -108,3 +108,9 @@ go test ./...
 go test -cover ./...
 ```
 
+
+### GitHub repositories and shareable scorecards
+
+Apply [the analysis project-name migration](backend/migrations/20261227_analysis_project_name.sql) in Supabase before deploying the updated backend. Existing evaluations use their evaluation title when the original project name is unavailable.
+
+A public GitHub repository URL evaluates the default branch with the same workflow as ZIP uploads. The result screen can download a scorecard as a PNG and share it through the device share menu when file sharing is supported.

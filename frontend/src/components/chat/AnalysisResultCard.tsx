@@ -1,6 +1,7 @@
 'use client'
 
 import { DynamicHexagon } from './DynamicHexagon'
+import { ShareScorecard } from './ShareScorecard'
 import { ImprovementsList } from './ImprovementsList'
 import type { AnalysisResult } from '@/types/analysis'
 
@@ -35,7 +36,9 @@ export function AnalysisResultCard({ result }: AnalysisResultCardProps) {
                 {result.title || 'Evaluación del Proyecto'}
               </h2>
 
-              <div className="flex justify-center lg:justify-start mb-6 lg:mb-0">
+              <ShareScorecard key={result.id} result={result} />
+
+              <div className="mt-6 flex justify-center lg:justify-start mb-6 lg:mb-0">
                 <DynamicHexagon dimensions={result.dimensions} size="lg" />
               </div>
             </div>

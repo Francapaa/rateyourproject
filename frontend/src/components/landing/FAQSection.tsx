@@ -1,25 +1,26 @@
+import { ROLES } from '@/const/roles'
 import { JsonLd } from '@/components/seo/JsonLd'
 
 const FAQS = [
   {
     question: 'What is RateYourProject?',
     answer:
-      'RateYourProject is an AI-powered tool that evaluates the hireability of your software project. Upload your code, choose your role and seniority, and receive a detailed evaluation across 6 key dimensions: Architecture, Code Quality, Testing, Documentation, Deploy and Best Practices.',
+      'RateYourProject is an AI-powered tool that evaluates the hireability of your software project. Upload your code, choose your role and seniority, and receive a detailed evaluation across 6 key dimensions: Architecture, Code Quality, Testing, Documentation, Maintainability, and Product Idea.',
   },
   {
     question: 'How does the hireability evaluation work?',
     answer:
-      'You choose your role (Frontend, Backend, Fullstack or Infrastructure), upload your project as a .ZIP file, and our AI analyzes it across 6 dimensions. You receive a hexagonal score chart with concrete recommendations to improve your project.',
+      'Choose your role and seniority, paste a public GitHub repository link or upload a ZIP, and get a hexagonal score chart with recommendations. You can download the result as a shareable PNG.',
   },
   {
     question: 'What are the 6 evaluation dimensions?',
     answer:
-      'The evaluation analyzes Architecture (project structure and design patterns), Code Quality (readability and consistency), Testing (coverage and test cases), Documentation (README and technical decisions), Deploy (CI/CD and production setup) and Best Practices (security, performance and accessibility).',
+      'The evaluation analyzes Architecture (project structure and design patterns), Code Quality (readability and consistency), Testing (coverage and test cases), Documentation (README and technical decisions), Maintainability (how easy the project is to evolve), and Product Idea (the problem it solves and how it stands out).',
   },
   {
     question: 'Which roles can I get evaluated in?',
     answer:
-      'RateYourProject evaluates 4 roles: Frontend, Backend, Fullstack and Infrastructure. Each role has its own criteria, adapted to what companies actually look for in that discipline.',
+      `RateYourProject supports ${ROLES.map(({ title }) => title).join(', ')}. Each role has its own evaluation criteria.`,
   },
   {
     question: 'What seniority levels are supported?',
@@ -32,9 +33,9 @@ const FAQS = [
       'Yes. RateYourProject is free. Sign in with Google, upload your project and get your complete hireability evaluation at no cost.',
   },
   {
-    question: 'What project files can I upload?',
+    question: 'How do I submit my project?',
     answer:
-      'You can upload your project as a .ZIP file up to 100MB. Include the complete codebase, plus architecture and technical decisions in a README, so everything counts in the evaluation.',
+      'Paste a public GitHub repository link to evaluate its default branch, or upload a ZIP file up to 100 MB. Include a README to explain the project and its technical decisions.',
   },
 ]
 
