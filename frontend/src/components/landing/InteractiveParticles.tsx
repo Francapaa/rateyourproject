@@ -24,8 +24,8 @@ function createParticles(width: number, height: number): Particle[] {
         baseX: (column - 1) * spacing + spacing / 2 + ((seed % 3) - 1) * 10,
         baseY: (row - 1) * spacing + spacing / 2 + ((seed % 5) - 2) * 8,
         depth: 0.45 + ((row * 7 + column * 13) % 9) / 10,
-        size: 1.6 + (seed % 4) * 0.35,
-        alpha: 0.05 + (seed % 5) * 0.018,
+        size: 2 + (seed % 4) * 0.45,
+        alpha: 0.09 + (seed % 5) * 0.03,
         phase: (row * 0.7 + column * 1.3) % (Math.PI * 2),
       })
     }
@@ -76,12 +76,12 @@ export function InteractiveParticles() {
           const pointerX = pointer.clientX - rect.left
           const pointerY = pointer.clientY - rect.top
           const distance = Math.hypot(x - pointerX, y - pointerY)
-          if (distance < 180) alpha += (1 - distance / 180) * 0.18
+          if (distance < 200) alpha += (1 - distance / 200) * 0.3
         }
 
         const size = particle.size
         context.strokeStyle = `rgba(212, 168, 83, ${alpha})`
-        context.lineWidth = 1
+        context.lineWidth = 1.15
         context.beginPath()
         context.moveTo(x - size, y)
         context.lineTo(x + size, y)
