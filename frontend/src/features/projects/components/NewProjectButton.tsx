@@ -19,8 +19,11 @@ export function NewProjectButton() {
         credentials: 'include',
       })
       router.push(`/chat/${conversation.id}`)
-    } catch {
-      setError('Could not start a new project review. Try again.')
+    } catch (err) {
+      const message = err instanceof Error && err.message
+        ? err.message
+        : 'Could not start a new project review. Try again.'
+      setError(message)
       setIsCreating(false)
     }
   }

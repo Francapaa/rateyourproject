@@ -1,6 +1,7 @@
 package services
 
 import (
+	"errors"
 	"fmt"
 
 	"github.com/franc/rateyourproject/internal/models"
@@ -8,15 +9,19 @@ import (
 	"github.com/google/uuid"
 )
 
-const MaxConversationsPerUser = 2
+const MaxProjectReviewsPerUser = 2
+
+var ErrProjectReviewLimitReached = errors.New("project review limit reached")
 
 type ConversationService struct {
 	conversationRepo repository.ConversationRepository
+	analysisRepo     repository.AnalysisRepository
 }
 
-func NewConversationService(conversationRepo repository.ConversationRepository) *ConversationService {
+func NewConversationService(conversationRepo repository.ConversationRepository, analysisRepo repository.AnalysisRepository) *ConversationService {
 	return &ConversationService{
 		conversationRepo: conversationRepo,
+		analysisRepo:     analysisRepo,
 	}
 }
 
@@ -29,19 +34,31 @@ func (s *ConversationService) GetRecentConversations(userID string, limit int) (
 }
 
 func (s *ConversationService) CreateConversation(userID string) (*models.Conversation, error) {
-	count, err := s.conversationRepo.CountByUserID(userID)
+	parsedUserID, err := uuid.Parse(userID)
 	if err != nil {
-		return nil, fmt.Errorf("counting conversations: %w", err)
+		return nil, fmt.Errorf("invalid user id")
 	}
 
-	if count >= MaxConversationsPerUser {
-		return nil, fmt.Errorf("conversation limit reached: max %d conversations allowed", MaxConversationsPerUser)
+	count, err := s.analysisRepo.CountByUserID(userID)
+	if err != nil {
+		return nil, fmt.Errorf("counting project reviews: %w", err)
+	}
+	if count >= MaxProjectReviewsPerUser {
+		return nil, ErrProjectReviewLimitReached
+	}
+
+	openConversation, err := s.conversationRepo.FindOpenByUserID(userID)
+	if err != nil {
+		return nil, fmt.Errorf("finding open conversation: %w", err)
+	}
+	if openConversation != nil {
+		return openConversation, nil
 	}
 
 	conversation := &models.Conversation{
-		ID:    uuid.New(),
-		UserID: uuid.MustParse(userID),
-		Title: "Nueva conversación",
+		ID:     uuid.New(),
+		UserID: parsedUserID,
+		Title:  "Nueva conversación",
 	}
 
 	if err := s.conversationRepo.Create(conversation); err != nil {

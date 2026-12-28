@@ -49,13 +49,13 @@ func main() {
 	authHandler := auth.NewAuthHandler(authService, cfg)
 
 	conversationRepo := repository.NewConversationRepository(db)
-	conversationService := services.NewConversationService(conversationRepo)
+	analysisRepo := repository.NewAnalysisRepository(db)
+	conversationService := services.NewConversationService(conversationRepo, analysisRepo)
 	conversationHandler := conversation.NewConversationHandler(conversationService)
 
 	extractorService := extractor.NewExtractorService()
 	contextBuilderService := extractor.NewContextBuilderService(userRepo)
 	geminiService := extractor.NewGeminiService(cfg)
-	analysisRepo := repository.NewAnalysisRepository(db)
 	analysisHandler := analysis.NewAnalysisHandler(extractorService, contextBuilderService, geminiService, analysisRepo, conversationRepo)
 
 	takeHomeRepo := repository.NewTakeHomeRepository(db)

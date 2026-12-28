@@ -14,6 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default function ChatPage({ params }: Props) {
-  return <ChatClient params={params} />
+export default async function ChatPage({ params }: Props) {
+  const { id } = await params
+  return <ChatClient conversationId={id} />
 }
