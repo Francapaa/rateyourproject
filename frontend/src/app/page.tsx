@@ -11,9 +11,9 @@ import { Navbar } from '@/components/landing/Navbar'
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Evaluate the hireability of your project | RateYourProject',
+    absolute: 'RateYourProject — From practice to your next dev role',
   },
-  description: 'Prepare for developer interviews with project reviews, tech-lead take-home feedback, and Excalidraw system design practice. Track your interview readiness in one career cockpit.',
+  description: 'Prepare for developer interviews with project reviews, tech-lead take-home feedback, and Excalidraw system design practice. Track your interview readiness in one career dashboard.',
   openGraph: {
     title: 'RateYourProject — From practice to your next dev role',
     description: 'Project reviews, take-home feedback, and system design practice in one interview readiness workspace.',

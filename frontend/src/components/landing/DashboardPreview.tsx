@@ -101,13 +101,6 @@ export function DashboardPreview() {
           </div>
         </div>
       </div>
-
-      <p className="mt-4 flex items-center justify-center gap-2 text-center text-xs text-muted">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-3.5 w-3.5">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M15 4l5 5-5 5M20 9H9a5 5 0 000 10h3" />
-        </svg>
-        Interactive preview — click Overview, Take-homes, or System design to explore.
-      </p>
     </div>
   )
 }

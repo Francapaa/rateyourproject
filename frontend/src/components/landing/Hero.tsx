@@ -1,10 +1,12 @@
 import Link from 'next/link'
 import { DashboardPreview } from './DashboardPreview'
+import { InteractiveParticles } from './InteractiveParticles'
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-surface-950 bg-grid pt-28 pb-20 md:pt-36 md:pb-24">
-      <div className="absolute inset-0 bg-gradient-to-b from-surface-950 via-transparent to-surface-950 pointer-events-none" />
+    <section className="relative overflow-hidden bg-surface-950 pt-28 pb-20 md:pt-36 md:pb-24">
+      <InteractiveParticles />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-surface-950 via-transparent to-surface-950" />
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[720px] h-[520px] bg-accent/[0.06] rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">

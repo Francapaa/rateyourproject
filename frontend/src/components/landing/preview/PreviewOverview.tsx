@@ -28,7 +28,7 @@ export function PreviewOverview() {
       <div className="rounded-2xl border border-white/[0.07] bg-surface-900/40 p-4">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
-            <ScoreRing score={84} size="md" caption="Ready" />
+            <ScoreRing score={84} size="md" />
             <div>
               <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-muted">Interview readiness</p>
               <p className="mt-1 max-w-[180px] text-xs leading-relaxed text-muted-light">
