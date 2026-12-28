@@ -40,11 +40,12 @@ export function Dimensions() {
             Metrics
           </span>
           <h2 className="mt-4 font-display font-light text-3xl md:text-4xl lg:text-5xl tracking-tight text-balance">
-            Six dimensions. Complete vision.
+            Six dimensions for every project review.
           </h2>
           <p className="mt-4 text-muted max-w-2xl mx-auto leading-relaxed">
-            Each evaluation analyzes your project across six key areas that
-            determine its technical quality and your readiness level.
+            Each project evaluation analyzes the six areas that determine its
+            technical quality and your readiness level. Take-home and system design
+            reviews use their own interview-specific rubrics.
           </p>
         </div>
 
@@ -61,7 +62,7 @@ export function Dimensions() {
                   {dimensionIcons[i]}
                 </div>
 
-                <h3 className="font-display font-600 text-lg mb-2">
+                <h3 className="font-display font-light text-lg tracking-tight mb-2">
                   {dim.name}
                 </h3>
                 <p className="text-muted-light text-sm leading-relaxed">

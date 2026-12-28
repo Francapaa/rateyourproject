@@ -12,8 +12,8 @@ export function Roles() {
             Evaluation by role
           </h2>
           <p className="mt-4 text-muted max-w-2xl mx-auto leading-relaxed">
-            Each discipline has its own criteria. Your analysis adapts
-            to the role you choose, evaluating what really matters.
+            Each discipline has its own criteria. Project reviews, take-homes, and
+            system design feedback all adapt to the role you choose.
           </p>
         </div>
 
@@ -27,7 +27,7 @@ export function Roles() {
                 <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br from-amber-500/10 to-orange-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
 
                 <div className="relative z-10">
-                  <h3 className={`font-display font-700 text-2xl mb-4`}>
+                  <h3 className={`font-display font-light text-2xl tracking-tight mb-4`}>
                     {role.title}
                   </h3>
                   <p className="text-muted-light text-sm leading-relaxed mb-6">

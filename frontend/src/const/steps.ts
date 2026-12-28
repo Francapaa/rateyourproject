@@ -7,21 +7,26 @@ export type Step = {
 export const STEPS: Step[] = [
   {
     number: '01',
-    title: 'Choose your profile',
+    title: 'Set up your profile',
     description:
-      'Choose your role and seniority. The evaluation adapts to the skills expected for your profile.',
+      'Choose your target role and seniority. Every review is calibrated to the job you actually want.',
   },
   {
     number: '02',
-    title: 'Add your project',
+    title: 'Evaluate a project',
     description:
-      'Paste a public GitHub repository link or upload a ZIP up to 100 MB. Include a README that explains your technical decisions.',
-  
+      'Paste a public GitHub repo or upload a ZIP. Get a six-dimension hireability score and a shareable scorecard.',
   },
   {
     number: '03',
-    title: 'Get your evaluation',
+    title: 'Review a take-home',
     description:
-      'Get your score across six dimensions, see what to improve, and export a scorecard to share.',
+      'Upload the assignment brief and your solution in Markdown, ZIP, or GitHub. Get tech-lead feedback and follow-up questions.',
+  },
+  {
+    number: '04',
+    title: 'Practice system design',
+    description:
+      'Sketch the architecture in Excalidraw and receive interviewer-style feedback on scale, reliability, and tradeoffs.',
   },
 ]

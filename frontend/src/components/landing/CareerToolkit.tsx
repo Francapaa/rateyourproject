@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 const TOOLS = [
   {
     title: 'Project reviews',
@@ -74,7 +76,10 @@ export function CareerToolkit() {
         </div>
 
         <p className="mt-10 text-center text-sm text-muted">
-          All three tracks feed one <span className="text-accent-light">interview readiness score</span> in your dashboard.
+          All three tracks feed one <span className="text-accent-light">interview readiness score</span> in your dashboard.{' '}
+          <Link href="/blog" className="text-white underline decoration-white/20 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent/50">
+            Read the career blog
+          </Link>
         </p>
       </div>
     </section>
