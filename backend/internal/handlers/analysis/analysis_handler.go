@@ -130,6 +130,7 @@ func (h *AnalysisHandler) HandleCreateAnalysis(c *gin.Context) {
 		sendAnalysisError(c, "Could not save the evaluation. Try again.")
 		return
 	}
+	h.updateConversationTitle(conversationID, saved.Title)
 	sendSSEEvent(c, "done", analysisResponse(*saved))
 }
 
@@ -160,6 +161,18 @@ func saveProjectArchive(c *gin.Context, destination io.Writer) (string, error) {
 		return "", errors.New("Could not save the ZIP file")
 	}
 	return header.Filename, nil
+}
+
+func (h *AnalysisHandler) updateConversationTitle(conversationID uuid.UUID, title string) {
+	if strings.TrimSpace(title) == "" {
+		return
+	}
+	conversation, err := h.conversationRepo.FindByID(conversationID.String())
+	if err != nil || conversation == nil {
+		return
+	}
+	conversation.Title = title
+	_ = h.conversationRepo.Update(conversation)
 }
 
 func (h *AnalysisHandler) checkConversationOwner(id uuid.UUID, userID string) int {
@@ -198,6 +211,24 @@ func floatMapToInt(m map[string]float64) map[string]int {
 	return result
 }
 
+func (h *AnalysisHandler) HandleListAnalyses(c *gin.Context) {
+	userID := c.GetString("user_id")
+	analyses, err := h.analysisRepo.FindByUserID(userID)
+	if err != nil {
+		utils.InternalError(c, "failed to fetch analyses")
+		return
+	}
+	if analyses == nil {
+		analyses = []models.Analysis{}
+	}
+
+	items := make([]gin.H, 0, len(analyses))
+	for _, analysis := range analyses {
+		items = append(items, analysisResponse(analysis))
+	}
+	utils.Success(c, items)
+}
+
 func (h *AnalysisHandler) HandleGetLatestAnalysis(c *gin.Context) {
 	conversationIDStr := c.Param("conversationId")
 	conversationID, err := uuid.Parse(conversationIDStr)
@@ -231,11 +262,12 @@ func (h *AnalysisHandler) HandleGetLatestAnalysis(c *gin.Context) {
 
 func analysisResponse(result models.Analysis) gin.H {
 	return gin.H{
-		"id":           result.ID.String(),
-		"filename":     result.ProjectName,
-		"title":        result.Title,
-		"dimensions":   result.Dimensions,
-		"improvements": result.Improvements,
-		"created_at":   result.CreatedAt.Format(time.RFC3339),
+		"id":              result.ID.String(),
+		"conversation_id": result.ConversationID.String(),
+		"filename":        result.ProjectName,
+		"title":           result.Title,
+		"dimensions":      result.Dimensions,
+		"improvements":    result.Improvements,
+		"created_at":      result.CreatedAt.Format(time.RFC3339),
 	}
 }

@@ -9,6 +9,8 @@ import (
 	"github.com/franc/rateyourproject/internal/handlers/analysis"
 	"github.com/franc/rateyourproject/internal/handlers/auth"
 	"github.com/franc/rateyourproject/internal/handlers/conversation"
+	"github.com/franc/rateyourproject/internal/handlers/systemdesign"
+	"github.com/franc/rateyourproject/internal/handlers/takehome"
 	"github.com/franc/rateyourproject/internal/middleware"
 	"github.com/franc/rateyourproject/internal/repository"
 	services "github.com/franc/rateyourproject/internal/services"
@@ -36,7 +38,9 @@ func main() {
 	//	log.Fatalf("failed to migrate database: %v", err)
 	//}
 
-	analysisLimiter := middleware.NewRateLimiter(3, time.Hour)
+	analysisLimiter := middleware.NewRateLimiter(6, time.Hour)
+	takeHomeLimiter := middleware.NewRateLimiter(6, time.Hour)
+	designLimiter := middleware.NewRateLimiter(6, time.Hour)
 	authLimiter := middleware.NewRateLimiter(10, time.Minute)
 	apiLimiter := middleware.NewRateLimiter(30, time.Minute)
 
@@ -54,9 +58,15 @@ func main() {
 	analysisRepo := repository.NewAnalysisRepository(db)
 	analysisHandler := analysis.NewAnalysisHandler(extractorService, contextBuilderService, geminiService, analysisRepo, conversationRepo)
 
+	takeHomeRepo := repository.NewTakeHomeRepository(db)
+	takeHomeHandler := takehome.NewTakeHomeHandler(geminiService, contextBuilderService, takeHomeRepo)
+
+	systemDesignRepo := repository.NewSystemDesignRepository(db)
+	systemDesignHandler := systemdesign.NewSystemDesignHandler(geminiService, contextBuilderService, systemDesignRepo)
+
 	r := gin.Default()
 	r.Use(corsMiddleware(cfg))
-	setupRoutes(r, cfg, authHandler, conversationHandler, analysisHandler, analysisLimiter, authLimiter, apiLimiter)
+	setupRoutes(r, cfg, authHandler, conversationHandler, analysisHandler, takeHomeHandler, systemDesignHandler, analysisLimiter, takeHomeLimiter, designLimiter, authLimiter, apiLimiter)
 
 	log.Printf("server starting on :%s", cfg.Port)
 	if err := r.Run(":" + cfg.Port); err != nil {

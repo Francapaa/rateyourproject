@@ -16,30 +16,28 @@ export function Hero() {
           >
             <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
             <span className="text-xs text-accent font-body tracking-wider uppercase">
-              Technical evaluation in minutes
+              Interview prep, end to end
             </span>
           </div>
 
           <h1
-            className="font-display font-800 text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.05] text-balance"
+            className="font-display font-extralight text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.05] tracking-tight text-balance"
             style={{ animationDelay: '0.2s' }}
           >
-            How{' '}
+            From practice to your{' '}
             <span className="text-accent relative">
-              hireable
+              next dev role
               <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-accent/30" />
-            </span>{' '}
-            is your project?
+            </span>
           </h1>
 
           <p
             className="mt-6 md:mt-8 text-base md:text-lg text-muted max-w-xl mx-auto lg:mx-0 leading-relaxed"
             style={{ animationDelay: '0.3s' }}
           >
-            RateYourProject evaluates how hireable your software project is — how
-            ready your code is for a developer role. Paste a public GitHub link or upload a ZIP,
-            choose your role and seniority, and get a free score across six dimensions:
-            architecture, code quality, testing, documentation, maintainability, and product idea.
+            RateYourProject reviews your projects, take-home assignments, and system design diagrams
+            the way real interviewers do. Get hireability scores, tech-lead feedback, and a clear
+            readiness plan for your target role and seniority.
           </p>
 
           <div

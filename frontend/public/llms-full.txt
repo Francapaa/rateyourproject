@@ -67,6 +67,22 @@ You can paste a public GitHub repository link or upload a ZIP up to 100 MB. Incl
 
 ## Blog
 
+### The developer job market changed in 2026. Here is what gets you hired now
+
+Software hiring did not disappear, but the entry point moved. Indeed Hiring Lab data shows postings recovering while senior roles drive most growth; Burning Glass and Girls Who Code found the share of postings asking for two years of experience or less fell from 19.3% to 14.1%, and an MIT and Microsoft Research paper found entry-level developer hiring fell about 40% at companies adopting AI coding tools. AI tool fluency is now baseline, and interviews test judgment: catching AI mistakes, explaining trade-offs, debugging, and system design. Read more: https://rateyourproject.com/blog/developer-job-market-2026
+
+### Take-home assignments in the AI era: what hiring managers actually grade
+
+Take-homes survived AI and became more realistic. CoderPad found 46% of companies allow AI in assessments in some form and 66% of hiring leaders look for candidates who can catch and fix AI mistakes. Reviewers grade trade-off explanations, edge-case testing, security, and a clear README as much as the code. Treat the take-home like a pull request and prepare for a live defense of your decisions. Read more: https://rateyourproject.com/blog/take-home-assignments-ai-era
+
+### System design is becoming the interview that decides offers
+
+As AI writes more first drafts, system design tests judgment under ambiguity. CoderPad found 38% of recruiters use system design problems and 38% use real-world scenarios. Interviewers score requirements, scalability, reliability, data modeling, trade-offs, and communication. A strong 45-minute answer clarifies requirements, estimates scale, draws the main flow, deep-dives the riskiest part, and discusses failure modes. Read more: https://rateyourproject.com/blog/system-design-interviews-2026
+
+### How to get developer interviews in 2026 without sending 500 applications
+
+Volume is not a strategy when every candidate can generate applications with AI. Build two or three projects with real decisions, write README case studies covering problem, constraints, trade-offs, results, and your role, and use referrals plus specific feedback requests instead of cold applications. Practice project reviews, take-homes, and system design before the interview loop. Read more: https://rateyourproject.com/blog/get-developer-interviews-2026
+
 ### What is hireability and how do you improve it?
 
 Hireability measures how ready your skills and your code are for the job market. It is determined by the 6 dimensions above. To improve yours: write the README first, solve a real problem end to end, add at least one test per meaningful behavior, configure CI/CD, and document your decisions. Improving all six dimensions is what turns a "shows effort" project into a "clearly hireable" one. Read more: https://rateyourproject.com/blog/what-is-hireability

@@ -71,69 +71,10 @@ func (s *GeminiService) Evaluate(ctx context.Context, analysisContext *AnalysisC
 	if analysisContext == nil {
 		return nil, fmt.Errorf("analysis context is required")
 	}
-	if strings.TrimSpace(s.apiKey) == "" {
-		return nil, fmt.Errorf("missing GEMINI_API_KEY")
-	}
-	if strings.TrimSpace(s.model) == "" {
-		return nil, fmt.Errorf("missing Gemini model")
-	}
-
-	requestBody := geminiRequest{
-		Contents: []geminiContent{
-			{
-				Role: "user",
-				Parts: []geminiPart{
-					{Text: buildGeminiPrompt(analysisContext)},
-				},
-			},
-		},
-		GenerationConfig: geminiGenerationConfig{
-			ResponseMimeType:   "application/json",
-			ResponseJSONSchema: buildGeminiResponseSchema(),
-		},
-	}
-
-	payload, err := json.Marshal(requestBody)
-	if err != nil {
-		return nil, fmt.Errorf("marshalling Gemini request: %w", err)
-	}
-
-	request, err := http.NewRequestWithContext(ctx, http.MethodPost, fmt.Sprintf(geminiAPIURLTemplate, s.model), bytes.NewReader(payload))
-	if err != nil {
-		return nil, fmt.Errorf("creating Gemini request: %w", err)
-	}
-
-	request.Header.Set("Content-Type", "application/json")
-	request.Header.Set("x-goog-api-key", s.apiKey)
-
-	response, err := s.httpClient.Do(request)
-	if err != nil {
-		return nil, fmt.Errorf("calling Gemini API: %w", err)
-	}
-	defer response.Body.Close()
-
-	body, err := io.ReadAll(response.Body)
-	if err != nil {
-		return nil, fmt.Errorf("reading Gemini response: %w", err)
-	}
-
-	if response.StatusCode < 200 || response.StatusCode >= 300 {
-		return nil, fmt.Errorf("Gemini API returned %d: %s", response.StatusCode, string(body))
-	}
-
-	var geminiResult geminiResponse
-	if err := json.Unmarshal(body, &geminiResult); err != nil {
-		return nil, fmt.Errorf("decoding Gemini response envelope: %w", err)
-	}
-
-	rawJSON, err := extractGeminiJSON(geminiResult)
-	if err != nil {
-		return nil, err
-	}
 
 	var evaluation GeminiEvaluation
-	if err := json.Unmarshal([]byte(rawJSON), &evaluation); err != nil {
-		return nil, fmt.Errorf("decoding Gemini structured output: %w", err)
+	if err := s.generateStructured(ctx, buildGeminiPrompt(analysisContext), buildGeminiResponseSchema(), &evaluation); err != nil {
+		return nil, err
 	}
 
 	if evaluation.Dimensions == nil {
@@ -144,6 +85,74 @@ func (s *GeminiService) Evaluate(ctx context.Context, analysisContext *AnalysisC
 	}
 
 	return &evaluation, nil
+}
+
+func (s *GeminiService) generateStructured(ctx context.Context, prompt string, schema map[string]any, target any) error {
+	if strings.TrimSpace(s.apiKey) == "" {
+		return fmt.Errorf("missing GEMINI_API_KEY")
+	}
+	if strings.TrimSpace(s.model) == "" {
+		return fmt.Errorf("missing Gemini model")
+	}
+
+	requestBody := geminiRequest{
+		Contents: []geminiContent{
+			{
+				Role: "user",
+				Parts: []geminiPart{
+					{Text: prompt},
+				},
+			},
+		},
+		GenerationConfig: geminiGenerationConfig{
+			ResponseMimeType:   "application/json",
+			ResponseJSONSchema: schema,
+		},
+	}
+
+	payload, err := json.Marshal(requestBody)
+	if err != nil {
+		return fmt.Errorf("marshalling Gemini request: %w", err)
+	}
+
+	request, err := http.NewRequestWithContext(ctx, http.MethodPost, fmt.Sprintf(geminiAPIURLTemplate, s.model), bytes.NewReader(payload))
+	if err != nil {
+		return fmt.Errorf("creating Gemini request: %w", err)
+	}
+
+	request.Header.Set("Content-Type", "application/json")
+	request.Header.Set("x-goog-api-key", s.apiKey)
+
+	response, err := s.httpClient.Do(request)
+	if err != nil {
+		return fmt.Errorf("calling Gemini API: %w", err)
+	}
+	defer response.Body.Close()
+
+	body, err := io.ReadAll(response.Body)
+	if err != nil {
+		return fmt.Errorf("reading Gemini response: %w", err)
+	}
+
+	if response.StatusCode < 200 || response.StatusCode >= 300 {
+		return fmt.Errorf("Gemini API returned %d: %s", response.StatusCode, string(body))
+	}
+
+	var geminiResult geminiResponse
+	if err := json.Unmarshal(body, &geminiResult); err != nil {
+		return fmt.Errorf("decoding Gemini response envelope: %w", err)
+	}
+
+	rawJSON, err := extractGeminiJSON(geminiResult)
+	if err != nil {
+		return err
+	}
+
+	if err := json.Unmarshal([]byte(rawJSON), target); err != nil {
+		return fmt.Errorf("decoding Gemini structured output: %w", err)
+	}
+
+	return nil
 }
 
 func buildGeminiPrompt(analysisContext *AnalysisContext) string {

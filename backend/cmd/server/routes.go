@@ -5,11 +5,13 @@ import (
 	"github.com/franc/rateyourproject/internal/handlers/analysis"
 	"github.com/franc/rateyourproject/internal/handlers/auth"
 	"github.com/franc/rateyourproject/internal/handlers/conversation"
+	"github.com/franc/rateyourproject/internal/handlers/systemdesign"
+	"github.com/franc/rateyourproject/internal/handlers/takehome"
 	"github.com/franc/rateyourproject/internal/middleware"
 	"github.com/gin-gonic/gin"
 )
 
-func setupRoutes(r *gin.Engine, cfg *config.Config, authHandler *auth.AuthHandler, conversationHandler *conversation.ConversationHandler, analysisHandler *analysis.AnalysisHandler, analysisLimiter *middleware.RateLimiter, authLimiter *middleware.RateLimiter, apiLimiter *middleware.RateLimiter) {
+func setupRoutes(r *gin.Engine, cfg *config.Config, authHandler *auth.AuthHandler, conversationHandler *conversation.ConversationHandler, analysisHandler *analysis.AnalysisHandler, takeHomeHandler *takehome.TakeHomeHandler, systemDesignHandler *systemdesign.SystemDesignHandler, analysisLimiter *middleware.RateLimiter, takeHomeLimiter *middleware.RateLimiter, designLimiter *middleware.RateLimiter, authLimiter *middleware.RateLimiter, apiLimiter *middleware.RateLimiter) {
 	r.Use(corsMiddleware(cfg))
 
 	r.POST("/api/auth/callback", middleware.RateLimitByIP(authLimiter), authHandler.HandleGoogleCallback)
@@ -35,8 +37,27 @@ func setupRoutes(r *gin.Engine, cfg *config.Config, authHandler *auth.AuthHandle
 	analysis.Use(middleware.AuthMiddleware())
 	analysis.Use(middleware.RateLimitByUser(analysisLimiter))
 	{
+		analysis.GET("", analysisHandler.HandleListAnalyses)
 		analysis.POST("/upload", analysisHandler.HandleCreateAnalysis)
 		analysis.GET("/:conversationId", analysisHandler.HandleGetLatestAnalysis)
+	}
+
+	takeHomes := r.Group("/api/take-homes")
+	takeHomes.Use(middleware.AuthMiddleware())
+	takeHomes.Use(middleware.RateLimitByUser(apiLimiter))
+	{
+		takeHomes.GET("", takeHomeHandler.HandleListTakeHomes)
+		takeHomes.GET("/:id", takeHomeHandler.HandleGetTakeHome)
+		takeHomes.POST("/upload", middleware.RateLimitByUser(takeHomeLimiter), takeHomeHandler.HandleCreateTakeHome)
+	}
+
+	systemDesigns := r.Group("/api/system-design")
+	systemDesigns.Use(middleware.AuthMiddleware())
+	systemDesigns.Use(middleware.RateLimitByUser(apiLimiter))
+	{
+		systemDesigns.GET("", systemDesignHandler.HandleListSystemDesigns)
+		systemDesigns.GET("/:id", systemDesignHandler.HandleGetSystemDesign)
+		systemDesigns.POST("/evaluate", middleware.RateLimitByUser(designLimiter), systemDesignHandler.HandleEvaluateSystemDesign)
 	}
 }
 

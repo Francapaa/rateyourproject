@@ -29,7 +29,7 @@ export function OGTemplate({ title, subtitle, eyebrow }: OGTemplateProps) {
         <img src={HEXAGON_URI} width={44} height={44} alt="" />
         <div
           style={{
-            fontFamily: 'Bricolage',
+            fontFamily: 'Work Sans',
             fontSize: 30,
             fontWeight: 800,
             color: '#ffffff',
@@ -53,7 +53,7 @@ export function OGTemplate({ title, subtitle, eyebrow }: OGTemplateProps) {
           <div
             style={{
               color: '#d4a853',
-              fontFamily: 'Bricolage',
+              fontFamily: 'Work Sans',
               fontSize: 22,
               fontWeight: 600,
               letterSpacing: '4px',
@@ -66,7 +66,7 @@ export function OGTemplate({ title, subtitle, eyebrow }: OGTemplateProps) {
         <div
           style={{
             color: '#ffffff',
-            fontFamily: 'Bricolage',
+            fontFamily: 'Work Sans',
             fontSize: 66,
             fontWeight: 800,
             lineHeight: 1.08,
@@ -80,7 +80,7 @@ export function OGTemplate({ title, subtitle, eyebrow }: OGTemplateProps) {
           <div
             style={{
               color: '#b4b4c2',
-              fontFamily: 'Bricolage',
+              fontFamily: 'Work Sans',
               fontSize: 26,
               fontWeight: 600,
               lineHeight: 1.35,

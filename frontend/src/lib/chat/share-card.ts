@@ -73,13 +73,13 @@ export function drawShareCard(canvas: HTMLCanvasElement, result: AnalysisResult)
   ctx.restore()
 
   ctx.fillStyle = yellow
-  ctx.font = '600 30px Bricolage, sans-serif'
+  ctx.font = '600 30px "Work Sans", sans-serif'
   ctx.fillText('RATEYOURPROJECT  /  PROJECT SCORECARD', 72, 82)
   ctx.fillStyle = white
   const projectName = shareProjectName(result)
-  ctx.font = '800 88px Bricolage, sans-serif'
+  ctx.font = '800 88px "Work Sans", sans-serif'
   const fittedSize = Math.max(60, Math.min(88, Math.floor(88 * 810 / ctx.measureText(projectName).width)))
-  ctx.font = `800 ${fittedSize}px Bricolage, sans-serif`
+  ctx.font = `800 ${fittedSize}px "Work Sans", sans-serif`
   wrapTitle(ctx, projectName, 810).forEach((line, index) => {
     ctx.fillText(line, 72, 190 + 92 * index)
   })
@@ -90,13 +90,13 @@ export function drawShareCard(canvas: HTMLCanvasElement, result: AnalysisResult)
   ctx.fillRect(72, 346, 82, 3)
 
   ctx.fillStyle = mutedYellow
-  ctx.font = '600 29px Bricolage, sans-serif'
+  ctx.font = '600 29px "Work Sans", sans-serif'
   ctx.fillText('OVERALL SCORE', 72, 554)
   ctx.fillStyle = yellow
-  ctx.font = '800 244px Bricolage, sans-serif'
+  ctx.font = '800 244px "Work Sans", sans-serif'
   ctx.fillText(String(average), 60, 752, 430)
   ctx.fillStyle = mutedYellow
-  ctx.font = '600 34px Bricolage, sans-serif'
+  ctx.font = '600 34px "Work Sans", sans-serif'
   ctx.fillText('OUT OF 100', 76, 806)
 
   ctx.strokeStyle = '#72631e'
@@ -127,7 +127,7 @@ export function drawShareCard(canvas: HTMLCanvasElement, result: AnalysisResult)
     ctx.fillStyle = mutedYellow
     ctx.fill()
     ctx.fillStyle = ink
-    ctx.font = '800 19px Bricolage, sans-serif'
+    ctx.font = '800 19px "Work Sans", sans-serif'
     ctx.textAlign = 'center'
     const [x, y] = point(index, 226)
     ctx.fillText(String(index + 1), x, y + 6)
@@ -140,12 +140,12 @@ export function drawShareCard(canvas: HTMLCanvasElement, result: AnalysisResult)
     ctx.fillStyle = '#72631e'
     ctx.fillRect(x, y - 42, 450, 2)
     ctx.fillStyle = mutedYellow
-    ctx.font = '600 26px Bricolage, sans-serif'
+    ctx.font = '600 26px "Work Sans", sans-serif'
     ctx.fillText(String(index + 1), x, y)
     ctx.fillStyle = white
     ctx.fillText(label, x + 38, y)
     ctx.textAlign = 'right'
-    ctx.font = '800 34px Bricolage, sans-serif'
+    ctx.font = '800 34px "Work Sans", sans-serif'
     ctx.fillText(String(Math.round(value)), x + 450, y)
     ctx.textAlign = 'start'
   })
@@ -155,15 +155,15 @@ export function drawShareCard(canvas: HTMLCanvasElement, result: AnalysisResult)
   ctx.fillStyle = yellow
   ctx.fillRect(72, 1271, 14, 14)
   ctx.fillStyle = white
-  ctx.font = '800 47px Bricolage, sans-serif'
+  ctx.font = '800 47px "Work Sans", sans-serif'
   ctx.fillText('rateyourproject.com', 108, 1292)
 }
 
 export async function renderShareCard(canvas: HTMLCanvasElement, result: AnalysisResult) {
   await Promise.all([
-    new FontFace('Bricolage', 'url(/fonts/bricolage-800.ttf)', { weight: '800' }).load()
+    new FontFace('Work Sans', 'url(/fonts/work-sans-800.ttf)', { weight: '800' }).load()
       .then((font) => document.fonts.add(font)),
-    new FontFace('Bricolage', 'url(/fonts/bricolage-600.ttf)', { weight: '600' }).load()
+    new FontFace('Work Sans', 'url(/fonts/work-sans-600.ttf)', { weight: '600' }).load()
       .then((font) => document.fonts.add(font)),
   ]).catch(() => undefined)
 

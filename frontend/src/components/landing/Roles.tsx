@@ -8,7 +8,7 @@ export function Roles() {
           <span className="text-xs text-accent font-body tracking-[0.2em] uppercase">
             Specialization
           </span>
-          <h2 className="mt-4 font-display font-700 text-3xl md:text-4xl lg:text-5xl text-balance">
+          <h2 className="mt-4 font-display font-light text-3xl md:text-4xl lg:text-5xl tracking-tight text-balance">
             Evaluation by role
           </h2>
           <p className="mt-4 text-muted max-w-2xl mx-auto leading-relaxed">

@@ -32,7 +32,7 @@ export function LoginClient() {
             </span>
           </Link>
 
-          <h1 className="font-display font-700 text-3xl md:text-4xl">
+          <h1 className="font-display font-light text-4xl md:text-5xl tracking-tight">
             Bienvenido
           </h1>
             <p className="mt-3 text-muted text-sm leading-relaxed">

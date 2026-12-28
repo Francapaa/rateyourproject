@@ -19,6 +19,9 @@ export function Navbar() {
         </Link>
 
         <nav className="hidden md:flex items-center gap-8">
+          <a href="#toolkit" className="text-sm text-muted-light hover:text-accent transition-colors">
+            Toolkit
+          </a>
           <a href="#how-it-works" className="text-sm text-muted-light hover:text-accent transition-colors">
             How it works
           </a>
