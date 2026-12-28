@@ -61,6 +61,10 @@ func (s *ContextBuilderService) BuildAnalysisContext(userID string, result *Anal
 	}, nil
 }
 
+func (s *ContextBuilderService) ResolveUserProfile(userID string) (UserAnalysisProfile, error) {
+	return s.resolveUserProfile(userID)
+}
+
 func (s *ContextBuilderService) resolveUserProfile(userID string) (UserAnalysisProfile, error) {
 	if strings.TrimSpace(userID) == "" {
 		return UserAnalysisProfile{

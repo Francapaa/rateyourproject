@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Bricolage_Grotesque, Instrument_Sans } from 'next/font/google'
+import { Work_Sans } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { AuthProvider } from '@/contexts/AuthContext'
@@ -9,17 +9,10 @@ import './globals.css'
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL
 
-const bricolage = Bricolage_Grotesque({
+const workSans = Work_Sans({
   subsets: ['latin'],
-  variable: '--font-bricolage',
-  weight: ['400', '500', '600', '700', '800'],
-  display: 'swap',
-})
-
-const instrument = Instrument_Sans({
-  subsets: ['latin'],
-  variable: '--font-instrument',
-  weight: ['400', '500', '600'],
+  variable: '--font-work-sans',
+  weight: ['200', '300', '400', '500', '600', '700', '800'],
   display: 'swap',
 })
 
@@ -29,7 +22,7 @@ export const metadata: Metadata = {
     default: 'RateYourProject — Evaluate the hireability of your project',
     template: '%s | RateYourProject',
   },
-  description: 'Upload your project, choose your role and seniority, and get a hexagonal hireability evaluation based on 6 key dimensions.',
+  description: 'Prepare for developer interviews with project reviews, tech-lead take-home feedback, and Excalidraw system design practice.',
   keywords: [
     'hireability evaluation',
     'code evaluation',
@@ -38,6 +31,9 @@ export const metadata: Metadata = {
     'code review tool',
     'software engineer interview prep',
     'github project evaluation',
+    'take-home review',
+    'system design interview practice',
+    'excalidraw system design',
   ],
   icons: {
     icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }, { url: '/favicon.ico', sizes: 'any' }],
@@ -47,7 +43,7 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: 'RateYourProject',
     title: 'RateYourProject — Evaluate the hireability of your project',
-    description: 'Upload your project, choose your role and seniority, and get a hexagonal hireability evaluation based on 6 key dimensions.',
+    description: 'Project reviews, take-home feedback, and system design practice in one interview readiness workspace.',
     url: SITE_URL,
     locale: 'en_US',
   },
@@ -102,7 +98,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${instrument.variable}`}>
+    <html lang="en" className={workSans.variable}>
       <body>
         {SUPABASE_URL && (
           <>

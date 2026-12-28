@@ -434,6 +434,449 @@ export const POSTS: Post[] = [
       },
     ],
   },
+  {
+    slug: 'developer-job-market-2026',
+    title: 'The developer job market changed in 2026. Here is what gets you hired now',
+    description:
+      'AI tools did not kill software hiring — they moved the bar. Entry-level roles narrowed, AI literacy spread into every job post, and interviews shifted from writing code to judging it. Here is what companies screen for now and how to prove it.',
+    publishedAt: '2026-12-28',
+    updatedAt: '2026-12-28',
+    tags: ['job market', 'career', 'ai', 'hiring'],
+    sections: [
+      {
+        heading: 'The market did not shrink. The entry point moved.',
+        blocks: [
+          {
+            type: 'p',
+            text: 'If you only read headlines, it looks like software hiring collapsed. The data is more specific: companies are still hiring developers, but they are far more selective about who gets hired without experience. Indeed Hiring Lab found software-development postings up almost 15% from early 2025 to mid 2026, though still roughly 27% below the pre-pandemic peak. Senior roles accounted for 71% of that increase.',
+          },
+          {
+            type: 'p',
+            text: 'The entry-level door narrowed at the same time. A 2026 Burning Glass Institute and Girls Who Code study found that the share of software-developer postings asking for two years of experience or less fell from 19.3% to 14.1% between early 2022 and early 2026, while postings asking for ten or more years rose from 10.7% to 15.9%. An MIT and Microsoft Research working paper found that companies adopting AI coding tools cut entry-level developer hiring by roughly 40% within a year.',
+          },
+          {
+            type: 'quote',
+            text: 'Employers have not quit hiring developers. They have stopped hiring people to learn on the job.',
+          },
+          {
+            type: 'p',
+            text: 'That is the real shift. The market rewards evidence that you can already operate with judgment: reading unfamiliar code, debugging, explaining trade-offs, and owning a result. You no longer get credit just for being early in your career.',
+          },
+        ],
+      },
+      {
+        heading: 'AI skills became baseline, not a bonus',
+        blocks: [
+          {
+            type: 'p',
+            text: 'In 2025, knowing Cursor or Claude Code might have made you stand out. In 2026 it is increasingly part of the job description. A September 2026 analysis of 4,820 engineering job postings by Match.dev found that one in five mentioned AI coding tools, rising from 11% in the first quarter to 26% in the third quarter. About half of those postings made it a requirement.',
+          },
+          {
+            type: 'p',
+            text: 'The same pattern holds across the wider market. Wobo analyzed three million postings and found that mentions of LLM tooling inside ordinary backend, frontend, and platform roles grew roughly 35 times in a year, even when the job title said nothing about AI. CoderPad’s 2026 survey found 54% of developers rely on AI for productivity, while companies remain split on interviews: 34% ban AI, 46% allow it with or without constraints, and 20% decide case by case.',
+          },
+          {
+            type: 'list',
+            items: [
+              'Know the tools well enough to move faster without losing control of the code',
+              'Be able to explain where you used AI, where you did not, and why',
+              'Show that you can catch a plausible but wrong AI-generated change',
+              'Keep strong fundamentals: debugging, testing, security, and system design',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Interviews test judgment, not typing speed',
+        blocks: [
+          {
+            type: 'p',
+            text: 'CoderPad recorded 48% growth in global technical assessments since mid 2023, even as AI wrote more code. The format changed with it. When AI is allowed in an assessment, hiring leaders said the signals that prove real skill are catching and fixing AI mistakes (66%), explaining trade-offs and correctness (56%), handling edge cases (28%), and considering security and privacy (25%).',
+          },
+          {
+            type: 'table',
+            headers: ['What changed', 'What interviewers look for now', 'How to prove it'],
+            rows: [
+              ['AI writes the first draft', 'Code review and debugging judgment', 'Explain what you changed and why in a take-home defense'],
+              ['Algorithm puzzles lose signal', 'System design and real-world scenarios', 'Practice architecture diagrams and trade-off conversations'],
+              ['Resumes look alike', 'Evidence of shipped work', 'Case-study READMEs with decisions, tests, and results'],
+              ['Tool fluency is assumed', 'When to use AI and when not to', 'Show a workflow, including verification steps'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'On X, engineering leaders repeated the same idea in different words: the bottleneck is no longer typing code, it is choosing the right problem, giving context, and noticing when the output is confidently wrong. That is what a senior engineer does every day, and interviewers are now looking for it at every level.',
+          },
+        ],
+      },
+      {
+        heading: 'What this means for junior developers',
+        blocks: [
+          {
+            type: 'p',
+            text: 'The bar went up, not because juniors need to know more tools, but because they are expected to show adult judgment earlier. A 2026 Dev Barometer survey of 1,569 developers across 77 countries found that almost half of junior developers rank problem-solving and analytical thinking as the most important hiring skill, nearly three times the share citing AI tool proficiency. Seniors agreed: 70% pointed to real-world project experience as the signal that a junior is ready to contribute.',
+          },
+          {
+            type: 'p',
+            text: 'That is good news for anyone who builds proof of work instead of collecting certificates. You cannot control whether a company hires juniors, but you can control whether your portfolio, take-homes, and system design answers look like someone who can already be trusted with production work.',
+          },
+          {
+            type: 'list',
+            items: [
+              'Go deep on two or three projects instead of listing ten shallow ones',
+              'Write a case study for each: problem, constraints, decisions, result, limitations',
+              'Ship something that runs, with tests and a README a stranger can follow',
+              'Practice take-homes and system design before a recruiter asks you to do one',
+              'Use referrals and direct conversations instead of only cold applications',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'A 30-day plan that matches the new market',
+        blocks: [
+          {
+            type: 'p',
+            text: 'You do not need a career pivot to adapt. You need to make your evidence easier to see and your thinking easier to interview.',
+          },
+          {
+            type: 'list',
+            items: [
+              'Week 1 — Pick one target role and audit your strongest project with RateYourProject. Fix its two weakest dimensions.',
+              'Week 2 — Rewrite the README as a decision log and record a five-minute walkthrough of the architecture.',
+              'Week 3 — Complete a take-home review and practice the follow-up questions it generates.',
+              'Week 4 — Run two system design sessions in Excalidraw and explain each design out loud without notes.',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Companies are not looking for perfect candidates. They are looking for people who can reduce risk on a team. Clear projects, honest trade-offs, tested code, and practiced interview answers do exactly that.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'take-home-assignments-ai-era',
+    title: 'Take-home assignments in the AI era: what hiring managers actually grade',
+    description:
+      'AI made it easy to produce a solution. That is why take-homes are now reviewed as a defense of your decisions: what you delegated, what you verified, and what you would change under pressure.',
+    publishedAt: '2026-12-20',
+    updatedAt: '2026-12-20',
+    tags: ['take-home', 'interviews', 'ai', 'career'],
+    sections: [
+      {
+        heading: 'Take-homes did not die. They became more realistic.',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Many people predicted AI would kill the take-home assignment. The opposite happened. LeadDev reported in 2026 that take-homes are thriving, while companies such as Speak replaced parts of their loop with open-ended take-home projects where candidates build a light product spec with agents. CoderPad’s survey found technical assessments grew 48% globally since mid 2023.',
+          },
+          {
+            type: 'quote',
+            text: 'The assignment is no longer the test. The conversation about the assignment is the test.',
+          },
+          {
+            type: 'p',
+            text: 'Companies are not trying to catch you using AI. Most are trying to see whether you can use it and still own the result. CoderPad found 46% of companies allow AI in assessments in some form, while 34% ban it and 20% decide per candidate or role. The first thing to do when you receive a take-home is read the rules carefully.',
+          },
+        ],
+      },
+      {
+        heading: 'What reviewers look for in 2026',
+        blocks: [
+          {
+            type: 'p',
+            text: 'When AI is allowed, hiring leaders say the strongest signals are not how fast you generated code. They are what happens around the code.',
+          },
+          {
+            type: 'table',
+            headers: ['Signal', 'What reviewers want to see', 'Weak signal'],
+            rows: [
+              ['Catching mistakes', 'You found and fixed a bug the assistant introduced', 'Submitting the first output unchanged'],
+              ['Trade-offs', 'You can explain why you chose this schema, queue, or library', 'A list of technologies with no reasoning'],
+              ['Edge cases', 'Tests for retries, concurrency, validation, or failure states', 'Only happy-path screenshots'],
+              ['Communication', 'README explains setup, decisions, and known limits', 'No setup steps or “works on my machine”'],
+              ['Security', 'Secrets handled safely and inputs validated', 'API keys committed or auth skipped'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'CoderPad’s data backs this up: 66% of hiring leaders said catching and fixing AI mistakes proves real skill, followed by explaining trade-offs and correctness at 56%, iterating on output at 28%, and handling edge cases or failures at 28%.',
+          },
+        ],
+      },
+      {
+        heading: 'Treat the take-home like a pull request you would merge',
+        blocks: [
+          {
+            type: 'p',
+            text: 'The fastest way to raise your score is to review your own submission the way a tech lead would before they approve a pull request. That means asking uncomfortable questions about what is missing, not polishing the README with adjective-heavy marketing copy.',
+          },
+          {
+            type: 'list',
+            items: [
+              'Restate the requirements at the top and note any assumptions you made',
+              'Explain your architecture and the two or three decisions that mattered most',
+              'Include tests for the behavior a reviewer would worry about breaking',
+              'Add a short “AI usage” note if tools were allowed: what you delegated and what you verified',
+              'List what you would do next with one more day, and what you deliberately left out',
+              'Verify a fresh clone runs with the exact commands in your README',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'If the assignment includes code, a ZIP of a larger solution works well, but the same rules apply: you need a readable entry point. Reviewers should not have to hunt through 40 files to find the main flow.',
+          },
+        ],
+      },
+      {
+        heading: 'Prepare for the defense',
+        blocks: [
+          {
+            type: 'p',
+            text: 'More teams now pair the take-home with a live review. They will ask what you would change at ten times the traffic, why you picked that database, where the design breaks if a dependency changes, and which parts you wrote versus which parts you accepted from an assistant. Rehearse those answers before you submit.',
+          },
+          {
+            type: 'list',
+            items: [
+              'Walk through the main request from the client to the database and back',
+              'Name one failure mode and how you would detect and recover from it',
+              'Point to one trade-off you made and the alternative you rejected',
+              'Be specific about your verification process: tests, logs, manual checks',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Review your take-home like a tech lead',
+        blocks: [
+          {
+            type: 'p',
+            text: 'RateYourProject now includes a take-home review track. Upload the assignment brief as Markdown and your solution as Markdown, a ZIP, or a public GitHub repository. You get a score across six tech-lead dimensions, prioritized feedback, likely follow-up questions, and concrete next steps before you send it to a company.',
+          },
+          {
+            type: 'p',
+            text: 'Use the follow-up questions as a practice script. The gap between a good submission and a hire decision is usually how well you can defend the decisions behind it.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'system-design-interviews-2026',
+    title: 'System design is becoming the interview that decides offers',
+    description:
+      'As AI writes more first drafts, companies are leaning on system design to see how you think under ambiguity. Here is what interviewers score, how to structure a 45-minute answer, and how to practice without a mock partner.',
+    publishedAt: '2026-12-12',
+    updatedAt: '2026-12-12',
+    tags: ['system design', 'interviews', 'architecture', 'career'],
+    sections: [
+      {
+        heading: 'Why system design is showing up earlier in the loop',
+        blocks: [
+          {
+            type: 'p',
+            text: 'When code generation became cheap, companies needed a round that could not be solved by autocomplete. System design became that round. CoderPad’s 2026 survey found 38% of recruiters include system design problems in their technical tests, alongside 38% using real-world scenario simulations and 30% using pair programming.',
+          },
+          {
+            type: 'p',
+            text: 'Engineers on X are saying the quiet part out loud: if agentic coding handles implementation, the interview can collapse toward system design plus building a real project with agents. Even if your target company does not follow that extreme, the direction is clear. The skill being measured is judgment under ambiguity.',
+          },
+          {
+            type: 'quote',
+            text: 'The interviewer is not checking whether you memorized the “right” architecture. They are checking whether you can clarify constraints, follow the data, and defend trade-offs.',
+          },
+        ],
+      },
+      {
+        heading: 'What interviewers actually score',
+        blocks: [
+          {
+            type: 'table',
+            headers: ['Dimension', 'What a strong answer sounds like', 'Common mistake'],
+            rows: [
+              ['Requirements', 'Asks about scale, read/write ratio, latency, and must-haves first', 'Starts drawing boxes before understanding the problem'],
+              ['Scalability', 'Explains where the bottleneck is and what changes at 10x', 'Says “add Kafka” without saying why'],
+              ['Reliability', 'Covers retries, idempotency, failover, and degraded mode', 'Assumes every dependency is always available'],
+              ['Data modeling', 'Chooses access patterns and explains keys, indexes, or sharding', 'Hides the schema inside vague service boxes'],
+              ['Trade-offs', 'Names the alternative and what you gave up', 'Claims the design has no downsides'],
+              ['Communication', 'Narrates the main flow and leaves clean notes on the diagram', 'Draws silently and explains only at the end'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Notice that only two of those dimensions are about infrastructure. The rest are about how you think and communicate. That is why system design is hard to cram and easy to improve with deliberate practice.',
+          },
+        ],
+      },
+      {
+        heading: 'A 45-minute structure that works',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'Minutes 0–5: Restate the problem and ask clarifying questions about users, scale, and priorities',
+              'Minutes 5–10: Do rough back-of-the-envelope estimates and define the core APIs',
+              'Minutes 10–25: Draw the high-level architecture and walk through the main request path',
+              'Minutes 25–35: Deep dive into the part you consider riskiest: storage, queues, caching, or consistency',
+              'Minutes 35–45: Discuss failure modes, what breaks at 10x, and one trade-off you would revisit',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'This structure works because it forces you to spend time on requirements and trade-offs before adding components. An interviewer can follow your reasoning even if you never reach the “textbook” diagram.',
+          },
+        ],
+      },
+      {
+        heading: 'Draw the diagram like an engineer, not a slide deck',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Your diagram is a conversation starter. Label every component with what it does, not just what technology it uses. Use arrows to show request and data flow. Add short notes next to the parts where you made a deliberate decision.',
+          },
+          {
+            type: 'list',
+            items: [
+              'Prefer boring, clear boxes over impressive-sounding names',
+              'Draw the read path and write path separately when they differ',
+              'Mark where data is stored, cached, queued, or replicated',
+              'Leave space for the failure discussion: timeouts, retries, dead letters, fallbacks',
+              'If you do not know a number, state the assumption and move on',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'How to practice without a mock partner',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Pick a prompt: a URL shortener, a social feed, a real-time chat system, or ride dispatch. Set a 45-minute timer and draw the design from memory in Excalidraw. Then record a five-minute explanation of the main flow and the trade-offs you made.',
+          },
+          {
+            type: 'p',
+            text: 'When you finish, submit the diagram and brief in the RateYourProject system design workspace. You get interviewer-style feedback on requirements, scalability, reliability, data modeling, trade-offs, and communication, plus the follow-up questions you should be ready to answer.',
+          },
+          {
+            type: 'p',
+            text: 'Do that twice with different prompts and compare your diagrams. The improvement is usually obvious: fewer boxes, clearer connections, and better reasons for every arrow.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'get-developer-interviews-2026',
+    title: 'How to get developer interviews in 2026 without sending 500 applications',
+    description:
+      'Cold applications are noisy and AI makes them easier to send than ever. The way through is proof of work: fewer projects, stronger case studies, referrals, and interview practice that turns your portfolio into a conversation.',
+    publishedAt: '2026-12-04',
+    updatedAt: '2026-12-04',
+    tags: ['job search', 'portfolio', 'career', 'networking'],
+    sections: [
+      {
+        heading: 'Volume is not a strategy',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Sending 500 applications feels productive because the effort is visible. But when every candidate can generate a tailored resume in seconds, volume stops being a differentiator. Hiring managers still spend minutes, not hours, on a first review. You need to make those minutes count.',
+          },
+          {
+            type: 'p',
+            text: 'The strongest job-search advice in 2026 repeats one idea: stop describing the artifact and start describing the decision. A recruiter can find a thousand “full-stack apps with authentication.” Far fewer candidates can explain the constraint they hit, the option they rejected, and what they would change at ten times the traffic.',
+          },
+          {
+            type: 'quote',
+            text: 'A portfolio is not a list of repositories. It is evidence that you can make good decisions with incomplete information.',
+          },
+        ],
+      },
+      {
+        heading: 'Build two or three projects with a decision in them',
+        blocks: [
+          {
+            type: 'p',
+            text: 'You do not need ten side projects. You need two or three that a reviewer can understand quickly and that give you something substantive to talk about for ten minutes.',
+          },
+          {
+            type: 'list',
+            items: [
+              'One real problem you personally felt, so you can defend the edge cases from experience',
+              'One deep technical build: a rate limiter, job queue, small key-value store, or API gateway',
+              'One project with scope beyond yourself: a team build, migration, or feature with users',
+              'A live demo where practical, and a README that a stranger can run in a few commands',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Tutorial clones are fine for learning, but they are weak evidence. Add your own feature, deploy it, write tests, and document the trade-off you made. That turns practice into proof.',
+          },
+        ],
+      },
+      {
+        heading: 'Write a case study, not a README brochure',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Open your README with the five things a reviewer actually wants to know. Keep it short, concrete, and honest. If you worked on a team, say what you personally owned.',
+          },
+          {
+            type: 'table',
+            headers: ['Section', 'Question it answers'],
+            rows: [
+              ['Problem', 'What was broken or missing, and who felt it?'],
+              ['Constraints', 'What made it hard: time, budget, legacy code, load, team size?'],
+              ['Decision and trade-off', 'What options did you consider, what did you pick, and what did you give up?'],
+              ['Result', 'What changed? A number, a behavior, or a user outcome.'],
+              ['Your role and limits', 'What did you personally do, and what is intentionally out of scope?'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'This format works in a README, a LinkedIn post, or a five-minute interview answer. The stack goes last, as tags, because it supports the story rather than being the story.',
+          },
+        ],
+      },
+      {
+        heading: 'Use referrals and proof of work instead of cold applications',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Most strong candidates still get interviews through people. That does not mean you need a large network. It means you need a few specific conversations where your work gives the other person something to react to.',
+          },
+          {
+            type: 'list',
+            items: [
+              'Share a short build log or case study publicly instead of only posting “open to work”',
+              'Ask engineers for feedback on a specific decision, not for a generic referral',
+              'Apply to fewer roles and reference a concrete detail from the team’s product or engineering blog',
+              'Talk to people at meetups, open-source projects, or communities around your stack',
+              'Keep a simple tracking sheet: role, contact, referral, follow-up date, outcome',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'A message like “I built a job queue with retries and wrote up why I chose at-least-once delivery. I saw your team is working on payments infrastructure — would you be open to giving me feedback on the design?” is far more likely to get a reply than “Can you refer me?”',
+          },
+        ],
+      },
+      {
+        heading: 'Practice the loop before you get it',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Getting the interview is only half the problem. The candidates who convert interviews are the ones who have already practiced the formats companies use: project deep dives, take-home defenses, and system design conversations.',
+          },
+          {
+            type: 'p',
+            text: 'Use RateYourProject as a practice loop. Evaluate a project to find the weakest dimensions of your portfolio, review a take-home to prepare for the follow-up conversation, and rehearse a system design in Excalidraw. Each track gives you concrete feedback and follow-up questions so the first time you hear them is not in the real interview.',
+          },
+        ],
+      },
+    ],
+  },
 ]
 
 export function getAllPosts(): Post[] {

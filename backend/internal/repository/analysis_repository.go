@@ -9,6 +9,7 @@ import (
 
 type AnalysisRepository interface {
 	Create(analysis *models.Analysis) error
+	FindByUserID(userID string) ([]models.Analysis, error)
 	FindByConversationID(conversationID string) ([]models.Analysis, error)
 	FindByID(id string) (*models.Analysis, error)
 }
@@ -23,6 +24,21 @@ func NewAnalysisRepository(db *gorm.DB) AnalysisRepository {
 
 func (r *analysisRepository) Create(analysis *models.Analysis) error {
 	return r.db.Create(analysis).Error
+}
+
+func (r *analysisRepository) FindByUserID(userID string) ([]models.Analysis, error) {
+	var analyses []models.Analysis
+	err := r.db.
+		Model(&models.Analysis{}).
+		Select("analyses.id, analyses.conversation_id, analyses.title, analyses.project_name, analyses.dimensions, analyses.improvements, analyses.created_at").
+		Joins("JOIN conversations ON conversations.id = analyses.conversation_id").
+		Where("conversations.user_id = ?", userID).
+		Order("analyses.created_at DESC").
+		Find(&analyses).Error
+	if err != nil {
+		return nil, fmt.Errorf("finding analyses for user %s: %w", userID, err)
+	}
+	return analyses, nil
 }
 
 func (r *analysisRepository) FindByConversationID(conversationID string) ([]models.Analysis, error) {

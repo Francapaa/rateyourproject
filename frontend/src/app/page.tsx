@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Hero } from '@/components/landing/Hero'
+import { CareerToolkit } from '@/components/landing/CareerToolkit'
 import { HowItWorks } from '@/components/landing/HowItWorks'
 import { Dimensions } from '@/components/landing/Dimensions'
 import { Roles } from '@/components/landing/Roles'
@@ -12,10 +13,10 @@ export const metadata: Metadata = {
   title: {
     absolute: 'Evaluate the hireability of your project | RateYourProject',
   },
-  description: 'Discover how your project compares to what companies really look for. Free evaluation across 6 dimensions: Architecture, Code Quality, Testing, Documentation, Deploy and Best Practices.',
+  description: 'Prepare for developer interviews with project reviews, tech-lead take-home feedback, and Excalidraw system design practice. Track your interview readiness in one career cockpit.',
   openGraph: {
-    title: 'RateYourProject — Evaluate the hireability of your project',
-    description: 'Discover how your project compares to what companies really look for. Free evaluation across 6 dimensions.',
+    title: 'RateYourProject — From practice to your next dev role',
+    description: 'Project reviews, take-home feedback, and system design practice in one interview readiness workspace.',
   },
 }
 
@@ -24,6 +25,7 @@ export default function Home() {
     <main className="min-h-screen">
       <Navbar />
       <Hero />
+      <CareerToolkit />
       <HowItWorks />
       <Dimensions />
       <Roles />

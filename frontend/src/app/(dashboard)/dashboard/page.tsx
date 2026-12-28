@@ -1,27 +1,42 @@
 import type { Metadata } from 'next'
-import { DashboardContent } from '@/components/dashboard/DashboardContent'
+import { fetchFromApiServer } from '@/lib/api-server'
+import type { AnalysisResult } from '@/types/analysis'
+import type { ProfileData } from '@/types/profile'
+import { mockDesign, mockProfile, mockProjects, mockTakeHome } from '@/lib/preview-data'
+import { DashboardOverview, buildCareerSummary } from '@/features/dashboard'
+import { getTakeHomes } from '@/features/take-homes'
+import { getSystemDesigns } from '@/features/system-design'
 
 export const metadata: Metadata = {
   title: 'Dashboard',
-  description: 'Manage your hireability analyses and review your evaluated project history.',
+  description: 'Track your interview readiness across project reviews, take-homes, and system design practice.',
   robots: { index: false, follow: false },
 }
 
 export default async function DashboardPage() {
-  return (
-    <div className="min-h-screen bg-surface-950 bg-grid">
-      <div className="max-w-7xl mx-auto px-6 py-12">
-        <div className="mb-10">
-          <h1 className="font-display font-700 text-3xl md:text-4xl text-white">
-            Dashboard
-          </h1>
-          <p className="mt-2 text-muted text-sm">
-          Manage your project analyses.
-          </p>
-        </div>
+  if (process.env.ALLOW_LOCAL_PREVIEW === '1') {
+    const previewSummary = buildCareerSummary({
+      profile: mockProfile,
+      projects: mockProjects,
+      takeHomes: [mockTakeHome],
+      designs: [mockDesign],
+    })
+    return <DashboardOverview summary={previewSummary} profile={mockProfile} />
+  }
 
-        <DashboardContent />
-      </div>
-    </div>
-  )
+  const [profile, projects, takeHomes, designs] = await Promise.all([
+    fetchFromApiServer<ProfileData>('/api/auth/me'),
+    fetchFromApiServer<AnalysisResult[]>('/api/analysis'),
+    getTakeHomes(),
+    getSystemDesigns(),
+  ])
+
+  const summary = buildCareerSummary({
+    profile,
+    projects: projects ?? [],
+    takeHomes,
+    designs,
+  })
+
+  return <DashboardOverview summary={summary} profile={profile} />
 }

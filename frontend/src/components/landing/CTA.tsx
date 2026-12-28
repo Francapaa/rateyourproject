@@ -17,20 +17,20 @@ export function CTA() {
           </svg>
         </div>
 
-        <h2 className="font-display font-700 text-3xl md:text-4xl lg:text-5xl text-balance">
-          Evaluate your project{' '}
-          <span className="text-accent">now</span>
+        <h2 className="font-display font-light text-3xl md:text-4xl lg:text-5xl tracking-tight text-balance">
+          Build your career kit{' '}
+          <span className="text-accent">today</span>
         </h2>
 
         <p className="mt-5 text-muted max-w-xl mx-auto leading-relaxed text-base md:text-lg">
-          Do not wait until they ask you in an interview. Find out today
-          where you stand and what you can improve.
+          Stop guessing what interviewers think. Review your projects, take-homes, and system
+          designs before they decide for you.
         </p>
 
         <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
           <Link
             href="/login"
-            className="group relative px-10 py-4 bg-accent text-surface-950 font-body font-semibold text-sm tracking-wide rounded-lg overflow-hidden transition-all duration-300 hover:bg-accent-light hover:shadow-lg hover:shadow-accent/20"
+            className="group relative px-10 py-4 bg-accent text-surface-950 font-body font-semibold text-sm tracking-wide rounded-lg overflow-hidden transition-all duration-300 ease-spring hover:-translate-y-0.5 hover:bg-accent-light hover:shadow-glow"
           >
             <span className="relative z-10">Start for free</span>
           </Link>

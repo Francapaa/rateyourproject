@@ -11,7 +11,7 @@ interface AnalysisResultCardProps {
 
 export function AnalysisResultCard({ result }: AnalysisResultCardProps) {
   return (
-    <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+    <div className="animate-rise">
       <div className="relative overflow-hidden rounded-2xl bg-surface-900/80 border border-surface-700/50 backdrop-blur-sm">
         <div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-surface-900 pointer-events-none" />
         
@@ -32,7 +32,7 @@ export function AnalysisResultCard({ result }: AnalysisResultCardProps) {
                 </span>
               </div>
 
-              <h2 className="font-display font-bold text-2xl md:text-3xl text-white leading-tight mb-6">
+              <h2 className="font-display font-light text-3xl md:text-4xl text-white leading-tight mb-6 tracking-tight">
                 {result.title || 'Evaluación del Proyecto'}
               </h2>
 

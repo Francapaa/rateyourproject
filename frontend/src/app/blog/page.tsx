@@ -8,11 +8,11 @@ export const metadata: Metadata = {
     absolute: 'Blog | RateYourProject',
   },
   description:
-    'Guides on hireability, code evaluation and what companies really look for in your project, before the technical interview.',
+    'Guides on the developer job market, take-homes, system design, hireability and what companies really look for in 2026.',
   alternates: { canonical: '/blog' },
   openGraph: {
     title: 'Blog | RateYourProject',
-    description: 'Guides on hireability, code evaluation and what companies really look for in your project.',
+    description: 'Guides on the developer job market, take-homes, system design and hireability in 2026.',
     url: '/blog',
   },
 }
@@ -38,13 +38,13 @@ export default function BlogPage() {
           <span className="text-xs text-accent font-body tracking-[0.2em] uppercase">
             Guides
           </span>
-          <h1 className="mt-4 font-display font-700 text-4xl md:text-5xl lg:text-6xl text-balance">
+          <h1 className="mt-4 font-display font-light text-4xl md:text-5xl lg:text-6xl tracking-tight text-balance">
             The RateYourProject blog
           </h1>
           <p className="mt-5 text-muted max-w-2xl leading-relaxed text-base md:text-lg">
-            Practical guides on hireability, code evaluation and what companies
-            really look for in your project — written for developers who want
-            to show their work at its best.
+            Practical guides on the developer job market, take-homes, system design,
+            and what companies really look for in 2026 — written for developers who
+            want to turn their work into offers.
           </p>
         </div>
 
@@ -60,7 +60,7 @@ export default function BlogPage() {
                 <span className="w-1 h-1 rounded-full bg-surface-600" />
                 <span>{getReadingTime(post)}</span>
               </div>
-              <h2 className="font-display font-600 text-xl md:text-2xl text-white group-hover:text-accent transition-colors">
+              <h2 className="font-display font-light text-xl md:text-2xl tracking-tight text-white group-hover:text-accent transition-colors">
                 {post.title}
               </h2>
               <p className="mt-3 text-muted-light text-sm leading-relaxed">
