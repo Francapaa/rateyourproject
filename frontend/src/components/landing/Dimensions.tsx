@@ -31,9 +31,7 @@ const dimensionIcons = [
 
 export function Dimensions() {
   return (
-    <section id="dimensions" className="relative py-24 md:py-32 bg-surface-900">
-      <div className="absolute inset-0 bg-grid opacity-50" />
-
+    <section id="dimensions" className="relative py-24 md:py-32 bg-surface-900/40">
       <div className="relative z-10 max-w-6xl mx-auto px-6">
         <div className="text-center mb-16 md:mb-20">
           <span className="text-xs text-accent font-body tracking-[0.2em] uppercase">

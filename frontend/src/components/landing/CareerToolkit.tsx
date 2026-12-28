@@ -40,7 +40,7 @@ const TOOLS = [
 
 export function CareerToolkit() {
   return (
-    <section id="toolkit" className="relative py-24 md:py-32 bg-surface-950">
+    <section id="toolkit" className="relative py-24 md:py-32">
       <div className="max-w-6xl mx-auto px-6">
         <div className="text-center mb-16 md:mb-20">
           <span className="text-xs text-accent font-body tracking-[0.2em] uppercase">Career kit</span>

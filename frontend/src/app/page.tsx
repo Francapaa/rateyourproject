@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Hero } from '@/components/landing/Hero'
+import { InteractiveParticles } from '@/components/landing/InteractiveParticles'
 import { CareerToolkit } from '@/components/landing/CareerToolkit'
 import { HowItWorks } from '@/components/landing/HowItWorks'
 import { Dimensions } from '@/components/landing/Dimensions'
@@ -22,16 +23,19 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
-      <Navbar />
-      <Hero />
-      <CareerToolkit />
-      <HowItWorks />
-      <Dimensions />
-      <Roles />
-      <SeniorityLevels />
-      <FAQSection />
-      <CTA />
+    <main className="relative min-h-screen overflow-hidden bg-surface-950">
+      <InteractiveParticles />
+      <div className="relative z-10">
+        <Navbar />
+        <Hero />
+        <CareerToolkit />
+        <HowItWorks />
+        <Dimensions />
+        <Roles />
+        <SeniorityLevels />
+        <FAQSection />
+        <CTA />
+      </div>
     </main>
   )
 }

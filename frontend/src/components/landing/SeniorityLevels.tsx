@@ -2,7 +2,7 @@ import { SENIORITY_LEVELS } from '@/const/seniority'
 
 export function SeniorityLevels() {
   return (
-    <section className="relative py-24 md:py-32 bg-surface-900 overflow-hidden">
+    <section className="relative py-24 md:py-32 bg-surface-900/40 overflow-hidden">
       <div className="absolute top-0 right-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative z-10 max-w-6xl mx-auto px-6">

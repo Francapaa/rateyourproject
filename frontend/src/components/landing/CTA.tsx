@@ -2,9 +2,7 @@ import Link from 'next/link'
 
 export function CTA() {
   return (
-    <section className="relative py-24 md:py-32 bg-surface-950">
-      <div className="absolute inset-0 bg-grid opacity-30" />
-
+    <section className="relative py-24 md:py-32">
       <div className="absolute inset-0 bg-gradient-to-t from-accent/5 via-transparent to-transparent pointer-events-none" />
 
       <div className="relative z-10 max-w-3xl mx-auto px-6 text-center">

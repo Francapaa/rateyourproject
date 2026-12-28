@@ -68,7 +68,7 @@ export function FAQSection() {
   return (
     <>
       <JsonLd data={faqSchema} />
-      <section id="faq" className="relative py-24 md:py-32 bg-surface-950">
+      <section id="faq" className="relative py-24 md:py-32">
         <div className="max-w-3xl mx-auto px-6">
           <div className="text-center mb-16 md:mb-20">
             <span className="text-xs text-accent font-body tracking-[0.2em] uppercase">

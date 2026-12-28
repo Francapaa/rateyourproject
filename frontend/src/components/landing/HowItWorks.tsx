@@ -37,7 +37,7 @@ const stepIcons = [
 
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="relative py-24 md:py-32 bg-surface-950">
+    <section id="how-it-works" className="relative py-24 md:py-32">
       <JsonLd data={howToSchema} />
       <div className="max-w-6xl mx-auto px-6">
         <div className="text-center mb-16 md:mb-20">
