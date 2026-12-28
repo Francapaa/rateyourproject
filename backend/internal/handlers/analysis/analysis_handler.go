@@ -13,6 +13,7 @@ import (
 
 	"github.com/franc/rateyourproject/internal/models"
 	"github.com/franc/rateyourproject/internal/repository"
+	"github.com/franc/rateyourproject/internal/services"
 	analysisservices "github.com/franc/rateyourproject/internal/services/analysis"
 	"github.com/franc/rateyourproject/internal/utils"
 	"github.com/gin-gonic/gin"
@@ -67,6 +68,26 @@ func (h *AnalysisHandler) HandleCreateAnalysis(c *gin.Context) {
 	userID := c.GetString("user_id")
 	if status := h.checkConversationOwner(conversationID, userID); status != http.StatusOK {
 		sendAnalysisError(c, "Could not access this conversation")
+		return
+	}
+
+	existingAnalyses, err := h.analysisRepo.FindByConversationID(conversationID.String())
+	if err != nil {
+		sendAnalysisError(c, "Could not prepare the evaluation")
+		return
+	}
+	if len(existingAnalyses) > 0 {
+		sendAnalysisError(c, "This conversation already has a complete analysis")
+		return
+	}
+
+	reviewCount, err := h.analysisRepo.CountByUserID(userID)
+	if err != nil {
+		sendAnalysisError(c, "Could not prepare the evaluation")
+		return
+	}
+	if reviewCount >= services.MaxProjectReviewsPerUser {
+		sendAnalysisError(c, "You have reached the limit of 2 project reviews.")
 		return
 	}
 

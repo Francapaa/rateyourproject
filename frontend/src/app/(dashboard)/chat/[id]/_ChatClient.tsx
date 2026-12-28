@@ -2,32 +2,25 @@
 
 import { ChatContent } from '@/components/chat/ChatContent'
 import { useAnalysisSSE } from '@/hooks/useAnalysisSSE'
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { isValidUUID } from '@/lib/utils'
 
 interface ChatClientProps {
-  params: Promise<{ id: string }>
+  conversationId: string
 }
 
-export function ChatClient({ params }: ChatClientProps) {
-  const [conversationId, setConversationId] = useState<string>('')
+export function ChatClient({ conversationId }: ChatClientProps) {
   const { loadLatestAnalysis, status, result } = useAnalysisSSE()
+  const validConversationId = isValidUUID(conversationId) ? conversationId : ''
 
   useEffect(() => {
-    const loadData = async () => {
-      const resolvedParams = await params
-      const id = resolvedParams.id
-      if (isValidUUID(id)) {
-        setConversationId(id)
-        await loadLatestAnalysis(id)
-      }
-    }
-    loadData()
-  }, [params, loadLatestAnalysis])
+    if (!validConversationId) return
+    void loadLatestAnalysis(validConversationId)
+  }, [validConversationId, loadLatestAnalysis])
 
   return (
-    <ChatContent 
-      conversationId={conversationId} 
+    <ChatContent
+      conversationId={validConversationId}
       initialStatus={status}
       initialResult={result}
     />

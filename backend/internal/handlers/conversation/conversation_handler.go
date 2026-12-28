@@ -1,8 +1,7 @@
 package conversation
 
 import (
-	"fmt"
-	"strings"
+	"errors"
 
 	"github.com/franc/rateyourproject/internal/models"
 	"github.com/franc/rateyourproject/internal/services"
@@ -44,15 +43,13 @@ func (h *ConversationHandler) HandleCreateConversation(c *gin.Context) {
 	userID, exists := c.Get("user_id")
 	if !exists {
 		utils.Unauthorized(c, "user not found in context")
-		fmt.Println("USUARIO NO AUTORIZADO")
 		return
 	}
 
 	conversation, err := h.conversationService.CreateConversation(userID.(string))
 	if err != nil {
-		if strings.Contains(err.Error(), "limit reached") {
-			utils.Error(c, 400, "has reached the maximum of 2 conversations")
-			fmt.Println("HAZ ALCANZADO EL MAXIMO NUMERO DE ")
+		if errors.Is(err, services.ErrProjectReviewLimitReached) {
+			utils.Error(c, 400, "You have reached the limit of 2 project reviews.")
 			return
 		}
 		utils.InternalError(c, "failed to create conversation")

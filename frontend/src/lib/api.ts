@@ -32,14 +32,14 @@ export async function fetchFromApi<T>(
     credentials: 'include',
   })
 
+  const json = (await response.json().catch(() => null)) as ApiResponse<T> | null
+
   if (!response.ok) {
-    throw new Error(`API request failed: ${response.status} ${response.statusText}`)
+    throw new Error(json?.error ?? `API request failed: ${response.status} ${response.statusText}`)
   }
 
-  const json: ApiResponse<T> = await response.json()
-
-  if (!json.success) {
-    throw new Error(json.error ?? 'Unknown error')
+  if (!json?.success) {
+    throw new Error(json?.error ?? 'Unknown error')
   }
 
   return json.data

@@ -12,6 +12,7 @@ type AnalysisRepository interface {
 	FindByUserID(userID string) ([]models.Analysis, error)
 	FindByConversationID(conversationID string) ([]models.Analysis, error)
 	FindByID(id string) (*models.Analysis, error)
+	CountByUserID(userID string) (int64, error)
 }
 
 type analysisRepository struct {
@@ -39,6 +40,19 @@ func (r *analysisRepository) FindByUserID(userID string) ([]models.Analysis, err
 		return nil, fmt.Errorf("finding analyses for user %s: %w", userID, err)
 	}
 	return analyses, nil
+}
+
+func (r *analysisRepository) CountByUserID(userID string) (int64, error) {
+	var count int64
+	err := r.db.
+		Model(&models.Analysis{}).
+		Joins("JOIN conversations ON conversations.id = analyses.conversation_id").
+		Where("conversations.user_id = ?", userID).
+		Count(&count).Error
+	if err != nil {
+		return 0, fmt.Errorf("counting analyses for user %s: %w", userID, err)
+	}
+	return count, nil
 }
 
 func (r *analysisRepository) FindByConversationID(conversationID string) ([]models.Analysis, error) {

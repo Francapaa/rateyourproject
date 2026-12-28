@@ -10,6 +10,7 @@ import (
 type ConversationRepository interface {
 	FindByUserID(userID string, limit int) ([]models.Conversation, error)
 	FindByID(id string) (*models.Conversation, error)
+	FindOpenByUserID(userID string) (*models.Conversation, error)
 	CountByUserID(userID string) (int64, error)
 	Create(conversation *models.Conversation) error
 	Update(conversation *models.Conversation) error
@@ -44,6 +45,25 @@ func (r *conversationRepository) CountByUserID(userID string) (int64, error) {
 		return 0, fmt.Errorf("counting conversations for user %s: %w", userID, err)
 	}
 	return count, nil
+}
+
+func (r *conversationRepository) FindOpenByUserID(userID string) (*models.Conversation, error) {
+	var conversation models.Conversation
+	err := r.db.
+		Model(&models.Conversation{}).
+		Select("conversations.id, conversations.user_id, conversations.title, conversations.created_at, conversations.updated_at").
+		Joins("LEFT JOIN analyses ON analyses.conversation_id = conversations.id").
+		Where("conversations.user_id = ? AND analyses.id IS NULL", userID).
+		Order("conversations.updated_at DESC").
+		Limit(1).
+		Take(&conversation).Error
+	if err != nil {
+		if err == gorm.ErrRecordNotFound {
+			return nil, nil
+		}
+		return nil, fmt.Errorf("finding open conversation for user %s: %w", userID, err)
+	}
+	return &conversation, nil
 }
 
 func (r *conversationRepository) FindByID(id string) (*models.Conversation, error) {
