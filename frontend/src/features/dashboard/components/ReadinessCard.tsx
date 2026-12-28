@@ -12,7 +12,7 @@ export function ReadinessCard({ summary }: ReadinessCardProps) {
     <section className="animate-rise rounded-3xl border border-white/[0.07] bg-surface-900/40 p-6 md:p-8">
       <div className="flex flex-col gap-8 lg:flex-row lg:items-center">
         <div className="flex items-center gap-6">
-          <ScoreRing score={summary.readiness} size="lg" caption="Ready" />
+          <ScoreRing score={summary.readiness} size="lg" />
           <div className="max-w-[220px]">
             <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-muted">Interview readiness</p>
             <p className="mt-2 text-sm leading-relaxed text-muted-light">

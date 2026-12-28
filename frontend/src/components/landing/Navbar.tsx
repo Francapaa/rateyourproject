@@ -18,9 +18,12 @@ export function Navbar() {
           </span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden lg:flex items-center gap-7">
+          <a href="#preview" className="text-sm text-muted-light hover:text-accent transition-colors">
+            Preview
+          </a>
           <a href="#toolkit" className="text-sm text-muted-light hover:text-accent transition-colors">
-            Toolkit
+            Career kit
           </a>
           <a href="#how-it-works" className="text-sm text-muted-light hover:text-accent transition-colors">
             How it works

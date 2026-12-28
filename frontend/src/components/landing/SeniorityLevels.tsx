@@ -2,7 +2,7 @@ import { SENIORITY_LEVELS } from '@/const/seniority'
 
 export function SeniorityLevels() {
   return (
-    <section className="relative py-24 md:py-32 bg-surface-900 overflow-hidden">
+    <section className="relative py-24 md:py-32 bg-surface-900/40 overflow-hidden">
       <div className="absolute top-0 right-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative z-10 max-w-6xl mx-auto px-6">
@@ -14,8 +14,9 @@ export function SeniorityLevels() {
             Adapts to your seniority
           </h2>
           <p className="mt-4 text-muted max-w-2xl mx-auto leading-relaxed">
-            Evaluating a junior project is not the same as a lead one. Criteria
-            change based on your experience level to give you relevant feedback.
+            Evaluating a junior project is not the same as a lead one. Every review —
+            project, take-home, or system design — changes its criteria based on your
+            experience level.
           </p>
         </div>
 
@@ -27,14 +28,14 @@ export function SeniorityLevels() {
             >
               <div className="flex items-start gap-5">
                 <div className="flex-shrink-0 w-14 h-14 rounded-lg bg-surface-800 border border-surface-600/50 flex items-center justify-center">
-                  <span className="font-display font-700 text-accent text-lg">
+                  <span className="font-display font-light text-accent text-lg">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                 </div>
 
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-3 mb-1">
-                    <h3 className="font-display font-600 text-lg">
+                    <h3 className="font-display font-light text-lg tracking-tight">
                       {item.level}
                     </h3>
                     <span className="text-xs text-muted font-body px-2 py-0.5 rounded-full bg-surface-800 border border-surface-700/50">
